@@ -17,8 +17,8 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/styles.css?v=1796860502">
-<link rel="stylesheet" href="../shared/full.css?v=1796860502">
+<link rel="stylesheet" href="../shared/styles.css?v=1796860733">
+<link rel="stylesheet" href="../shared/full.css?v=1796860733">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FurnitureStore", "name": "Deco Sillones", "url": "https://www.decosillones.com.ar/", "image": "https://www.decosillones.com.ar/assets/esquinero-chaise.jpg", "description": "Sofás y esquineros a medida, fabricados en Zavalla, Santa Fe. Envíos a todo el país.", "address": {"@type": "PostalAddress", "streetAddress": "Sarmiento 2999", "addressLocality": "Zavalla", "addressRegion": "Santa Fe", "addressCountry": "AR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "17:00", "closes": "20:15"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:30", "closes": "12:15"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "17:00", "closes": "20:15"}], "areaServed": "AR", "sameAs": ["https://www.instagram.com/decosillones_/"]}</script>
 </head>
 <body>
@@ -163,9 +163,9 @@
   </div></section>
 </main>
 <div id="ftr"></div>
-<script src="../shared/app.js?v=1796860502"></script>
+<script src="../shared/app.js?v=1796860733"></script>
 <script src="../shared/analytics.js"></script>
-<script src="../shared/full.js?v=1796860502"></script>
+<script src="../shared/full.js?v=1796860733"></script>
 <script>
   DECO.mountInfo(); DECO.chrome(FULL.nav,'Inicio',{full:true});
   FULL.init();
@@ -263,6 +263,13 @@
   }
   selA.onchange = selB.onchange = cmpPaint; cmpPaint();
   cmp.querySelector('input').addEventListener('input',e=>cmp.style.setProperty('--x',e.target.value+'%'));
+  // tocar sin arrastrar abre en pantalla completa el lado tocado
+  let px=null; const ci=cmp.querySelector('input');
+  ci.addEventListener('pointerdown',e=>{ px=[e.clientX,e.clientY,ci.value]; });
+  ci.addEventListener('pointerup',e=>{ if(!px) return; const moved=Math.hypot(e.clientX-px[0],e.clientY-px[1]); const v0=px[2]; px=null; if(moved>6) return;
+    ci.value=v0; cmp.style.setProperty('--x',v0+'%');
+    const r=cmp.getBoundingClientRect(), left=(e.clientX-r.left)/r.width*100 < +v0;
+    const img=document.getElementById(left?'cmpB':'cmpA'); DECO.zoom(img.src, (left?document.getElementById('lblA'):document.getElementById('lblB')).textContent); });
   FULL.watch();
 </script>
 </body>

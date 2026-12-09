@@ -91,6 +91,33 @@
     }
   }
 
+
+  /* Visor de pantalla completa: cualquier foto del sitio se abre al tocarla */
+  D.viewer = function () {
+    if (document.querySelector('.zv')) return;
+    const v = document.createElement('div'); v.className = 'zv'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Foto en pantalla completa');
+    v.innerHTML = '<button type="button" class="zv-x" aria-label="Cerrar">&times;</button><figure><img alt=""><figcaption></figcaption></figure>';
+    document.body.appendChild(v);
+    const im = v.querySelector('img'), cap = v.querySelector('figcaption');
+    let last = null;
+    const close = () => { v.classList.remove('on'); document.documentElement.style.overflow = ''; if (last) last.focus && last.focus(); };
+    v.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && v.classList.contains('on')) close(); });
+    D.zoom = (src, alt) => { last = document.activeElement; im.src = src; im.alt = alt || ''; cap.textContent = alt || ''; v.classList.add('on'); document.documentElement.style.overflow = 'hidden'; v.querySelector('.zv-x').focus(); };
+    document.addEventListener('click', (e) => {
+      let t = e.target.closest('main img, .f-drawer img'); if (!t || t.closest('button, a, .f-drawer, .zv, .logo')) return;
+      // si hay fotos superpuestas (fundidos), usar la que se ve
+      const sib = [...t.parentNode.querySelectorAll(':scope > img')];
+      if (sib.length > 1) { const ok = sib.filter((x) => x.getAttribute('src')); t = ok.filter((x) => !x.classList.contains('off')).sort((a, b) => (+getComputedStyle(b).opacity) - (+getComputedStyle(a).opacity))[0] || ok[0] || t; }
+      if (!t.currentSrc && !t.src) return;
+      e.preventDefault(); last = document.activeElement;
+      im.src = t.currentSrc || t.src; im.alt = t.alt || '';
+      cap.textContent = (t.alt || '').replace(/, imagen de referencia$/, '');
+      v.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+      v.querySelector('.zv-x').focus();
+    });
+  };
+
   /* header / footer */
   D.chrome = function (nav, current, opts) {
     opts = opts || {};
@@ -105,6 +132,7 @@
       <button type="button" class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </div>
     <nav class="mnav" id="mnav" aria-label="Menú">${links}<a class="mnav-wa" href="${waLink('Hola Deco Sillones! Quiero consultar por un sofá.')}" target="_blank" rel="noopener">${WA_ICON}Escribinos por WhatsApp</a></nav></header>`;
+    D.viewer();
     const hdr = document.querySelector('.hdr'), bg = hdr.querySelector('.burger');
     const setMenu = (v) => { hdr.classList.toggle('menu-open', v); bg.setAttribute('aria-expanded', v); bg.setAttribute('aria-label', v ? 'Cerrar menú' : 'Abrir menú'); };
     bg.addEventListener('click', () => setMenu(!hdr.classList.contains('menu-open')));
