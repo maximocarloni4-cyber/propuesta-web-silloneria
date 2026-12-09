@@ -12,23 +12,24 @@
     address: 'Sarmiento 2999, Zavalla, Santa Fe',
     // Imágenes de frente, recortadas al borde: se escalan por centímetro en el armador
     models: [
-      { id: 'sillon', name: 'Sillón de un cuerpo', img: 'sillon-1-cuerpo.jpg', w: [70, 110, 90], d: [80, 100, 88],
+      { id: 'sillon', blend: 'multiply', name: 'Sillón de un cuerpo', img: 'sillon-1-cuerpo.jpg', w: [70, 110, 90], d: [80, 100, 88],
         desc: 'Compacto, para rincones de lectura y espacios chicos.', long: 'Sillón de un cuerpo, cómodo y compacto. Lo hacemos al ancho que entre en tu rincón.' },
-      { id: 'dos', name: 'Sofá de 2 cuerpos', img: 'sofa-2-cuerpos.jpg', w: [130, 200, 150], d: [75, 95, 85],
+      { id: 'dos', blend: 'color', name: 'Sofá de 2 cuerpos', img: 'sofa-2-cuerpos.jpg', w: [130, 200, 150], d: [75, 95, 85],
         desc: 'El clásico de dos cuerpos, al ancho de tu pared.', long: 'Sofá de dos cuerpos con el ancho y el fondo que le sirven a tu espacio.' },
-      { id: 'puff', name: 'Sofá con puff', img: 'sofa-con-puff.jpg', w: [170, 260, 200], d: [85, 105, 92],
+      { id: 'puff', blend: 'multiply', name: 'Sofá con puff', img: 'sofa-con-puff.jpg', w: [170, 260, 200], d: [85, 105, 92],
         desc: 'Con puff para estirar las piernas y armar tu rincón.', long: 'Sofá con puff a medida, para livings donde querés más lugar para descansar sin ocupar de más.' },
-      { id: 'clasico', name: 'Esquinero clásico', img: 'esquinero-clasico.jpg', w: [250, 400, 330], d: [90, 110, 95],
+      { id: 'clasico', blend: 'multiply', name: 'Esquinero clásico', img: 'esquinero-clasico.jpg', w: [250, 400, 330], d: [90, 110, 95],
         desc: 'Esquinero capitoné, del tamaño de tu living.', long: 'Esquinero fabricado según el plano de tu living. Nos pasás las medidas de la pared y lo diseñamos para que entre justo.' },
-      { id: 'chaise', name: 'Esquinero con chaise', img: 'esquinero-chaise.jpg', w: [250, 400, 320], d: [90, 110, 95],
+      { id: 'chaise', blend: 'color', name: 'Esquinero con chaise', img: 'esquinero-chaise.jpg', w: [250, 400, 320], d: [90, 110, 95],
         desc: 'Con chaise larga, por ejemplo 2,00 x 3,50 m.', long: 'Esquinero con chaise a medida. Elegís el lado, el ancho y el fondo, y lo fabricamos para tu espacio.' },
     ],
     telas: [
+      { n: 'Original', c: null },
       { n: 'Arena', c: '#BFAE96' },
       { n: 'Grafito', c: '#4A4F55' },
-      { n: 'Azul pana', c: '#3E4F66' },
-      { n: 'Hueso', c: '#E2DDD0' },
-      { n: 'Musgo', c: '#5C6B4F' },
+      { n: 'Azul', c: '#3E5A82' },
+      { n: 'Verde musgo', c: '#5C7050' },
+      { n: 'Terracota', c: '#B5654A' },
     ],
   });
 
@@ -41,24 +42,20 @@
   D.waIcon = WA_ICON;
   D.byId = (id) => D.models.find((m) => m.id === id) || D.models[0];
   D.photo = (m) => BASE + 'assets/' + m.img;
-  const STAGE_CM = 450; // la escena representa 450 cm de ancho: el sofá se dibuja a escala real
 
-  /* Cota de plano bajo el sofá: motivo de la marca (medida a pedido) */
-  D.cotaBar = function (label) {
-    return `<div class="cotabar" role="img" aria-label="Ancho ${label}"><i></i><span class="cota-t">${label}</span><i></i></div>`;
-  };
+  D.mask = (m) => D.photo(m).replace(/\.jpg$/, '.mask.png');
 
-  /* Escena: el sofá de frente, escalado a su ancho real en cm, con su cota */
-  D.stage = function (m, w) {
-    const pct = Math.min(100, (w / STAGE_CM) * 100).toFixed(2);
-    return `<div class="stage"><div class="stage-row"><div class="stage-sofa" style="width:${pct}%"><img src="${D.photo(m)}" alt="${m.name} de frente, ${w} centímetros de ancho"></div></div>
-      <div class="stage-cota" style="width:${pct}%">${D.cotaBar(w + ' cm')}</div></div>`;
+  /* Escena: el sofá de frente. La imagen NO está a escala; el color se aproxima
+     teñiendo solo la silueta del sofá (la luz y la sombra de la foto se conservan). */
+  D.stage = function (m, color) {
+    const tint = color ? `<span class="tint" style="--mk:url('${D.mask(m)}');background:${color};mix-blend-mode:${m.blend}"></span>` : '';
+    return `<div class="stage"><div class="stage-sofa"><img src="${D.photo(m)}" alt="${m.name}, imagen de referencia">${tint}</div></div>`;
   };
 
   D.quote = function (st) {
     const m = D.byId(st.model);
     const t = D.telas.find((x) => x.c === st.color) || D.telas[0];
-    let msg = `Hola Deco Sillones! Quiero pedir presupuesto:\n• Modelo: ${m.name}\n• Medidas: ${st.w} cm de ancho x ${st.d} cm de fondo\n• Color de referencia: ${t.n}`;
+    let msg = `Hola Deco Sillones! Quiero pedir presupuesto:\n• Modelo: ${m.name}\n• Medidas: ${st.w} cm de ancho x ${st.d} cm de fondo\n• Color: ${t.n === 'Original' ? 'el de la imagen de referencia' : t.n}`;
     if (st.city) msg += `\n• Ciudad: ${st.city}`;
     msg += `\n• Entrega: ${st.delivery === 'retiro' ? 'retiro en showroom' : 'envío a domicilio'}\n¿Me pasan precio y plazo? Gracias!`;
     return msg;
@@ -92,10 +89,10 @@
     enhance();
   };
 
-  /* figura del héroe: sofá a escala con cota */
+  /* figura del héroe */
   D.heroFig = function (id, caption) {
     const m = D.byId(id);
-    return D.stage(m, m.w[2]) + `<figcaption>${caption}</figcaption>`;
+    return D.stage(m, null) + `<figcaption>${caption}</figcaption>`;
   };
 
   /* tarjetas de modelos. mode: 'wa' | 'cfg' | 'page' */
@@ -122,15 +119,15 @@
   /* armador */
   D.mountConfigurator = function (root, opts) {
     opts = opts || {};
-    const st = { model: opts.model || D.models[0].id, color: D.telas[0].c, city: '', delivery: 'envio' };
+    const st = { model: opts.model || D.models[0].id, color: null, city: '', delivery: 'envio' };
     const m0 = D.byId(st.model); st.w = m0.w[2]; st.d = m0.d[2];
     root.innerHTML = `<div class="cfg">
-      <div class="cfg-view"><div data-stage></div><p class="cfg-cap" aria-live="polite" data-cap></p><p class="cfg-ref">Imagen de referencia, dibujada a escala según el ancho que elegís. El fondo y la tela se definen con el taller.</p></div>
+      <div class="cfg-view"><div data-stage></div><p class="cfg-cap" aria-live="polite" data-cap></p><p class="cfg-ref">Imagen de referencia, no está a escala: el ancho y el fondo que elegís se fabrican a pedido. El color es aproximado; la tela final la elegís con el taller.</p></div>
       <form class="cfg-form" onsubmit="return false">
         ${opts.fixedModel ? '' : '<fieldset><legend>Modelo</legend><div class="chips" data-models></div></fieldset>'}
         <div class="rng"><div class="row"><label for="cfg-w" class="lbl">Ancho</label><output data-wo></output></div><input id="cfg-w" type="range" step="5"><small><span data-wmin></span><span data-wmax></span></small></div>
         <div class="rng"><div class="row"><label for="cfg-d" class="lbl">Fondo</label><output data-do></output></div><input id="cfg-d" type="range" step="1"><small><span data-dmin></span><span data-dmax></span></small></div>
-        <fieldset><legend>Color de referencia</legend><div class="sw" data-sw></div><span class="sw-name" data-swn></span></fieldset>
+        <fieldset><legend>Color</legend><div class="sw" data-sw></div><span class="sw-name" data-swn></span></fieldset>
         <div><label for="cfg-city" class="lbl" style="display:block;margin-bottom:8px">¿En qué ciudad estás?</label><input id="cfg-city" type="text" placeholder="Ej: Zavalla, Rosario, Córdoba" autocomplete="address-level2"></div>
         <fieldset><legend>Entrega</legend><div class="chips" data-del>
           <button type="button" class="chip" data-v="envio" aria-pressed="true">Envío a domicilio</button>
@@ -150,21 +147,15 @@
       $('[data-dmin]').textContent = m.d[0] + ' cm'; $('[data-dmax]').textContent = m.d[1] + ' cm';
       w.setAttribute('aria-valuetext', st.w + ' centímetros'); d.setAttribute('aria-valuetext', st.d + ' centímetros');
       $('[data-wo]').textContent = st.w + ' cm'; $('[data-do]').textContent = st.d + ' cm';
-      const sg = $('[data-stage]');
-      if (shownImg !== m.id) { sg.innerHTML = D.stage(m, st.w); shownImg = m.id; }
-      else {
-        const pct = Math.min(100, (st.w / STAGE_CM) * 100).toFixed(2) + '%';
-        sg.querySelector('.stage-sofa').style.width = pct; sg.querySelector('.stage-cota').style.width = pct;
-        sg.querySelector('.cota-t').textContent = st.w + ' cm'; sg.querySelector('.cotabar').setAttribute('aria-label', 'Ancho ' + st.w + ' cm');
-        sg.querySelector('img').alt = m.name + ' de frente, ' + st.w + ' centímetros de ancho';
-      }
+      const key = m.id + '|' + st.color;
+      if (shownImg !== key) { $('[data-stage]').innerHTML = D.stage(m, st.color); shownImg = key; }
       $('[data-cap]').innerHTML = `<b>${m.name}</b> · ${st.w} x ${st.d} cm`;
       const t = D.telas.find((x) => x.c === st.color);
       $('[data-swn]').textContent = t ? t.n : '';
       $('[data-send]').href = waLink(D.quote(st));
       const mb = root.querySelector('[data-models]');
       if (mb) mb.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === st.model));
-      root.querySelectorAll('[data-sw] button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === st.color));
+      root.querySelectorAll('[data-sw] button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.c || null) === st.color));
       root.querySelectorAll('[data-del] button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.delivery));
     }
     const mb = root.querySelector('[data-models]');
@@ -172,8 +163,8 @@
       mb.innerHTML = D.models.map((m) => `<button type="button" class="chip" data-id="${m.id}" aria-pressed="false">${m.name}</button>`).join('');
       mb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.model = b.dataset.id; const m = D.byId(st.model); st.w = m.w[2]; st.d = m.d[2]; sync(); } });
     }
-    $('[data-sw]').innerHTML = D.telas.map((t) => `<button type="button" data-c="${t.c}" style="background:${t.c}" aria-label="${t.n}" aria-pressed="false"></button>`).join('');
-    $('[data-sw]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.color = b.dataset.c; sync(); } });
+    $('[data-sw]').innerHTML = D.telas.map((t) => `<button type="button" data-c="${t.c || ''}" class="${t.c ? '' : 'sw-orig'}" ${t.c ? `style="background:${t.c}"` : ''} aria-label="${t.n}" aria-pressed="false"></button>`).join('');
+    $('[data-sw]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.color = b.dataset.c || null; sync(); } });
     $('[data-del]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.delivery = b.dataset.v; sync(); } });
     w.addEventListener('input', () => { st.w = +w.value; sync(); });
     d.addEventListener('input', () => { st.d = +d.value; sync(); });

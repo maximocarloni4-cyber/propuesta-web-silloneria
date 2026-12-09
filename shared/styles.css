@@ -122,14 +122,10 @@ p{max-width:62ch}
 .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--paper-2)}
 .ph.cut{display:flex;align-items:center;justify-content:center;padding:8%}
 .ph.cut img{max-width:100%;max-height:100%;width:auto;height:auto;mix-blend-mode:multiply}
-.cotabar{display:flex;align-items:center;height:26px;color:var(--brick);border-inline:1.5px solid var(--brick);font:600 .85rem var(--sans)}
-.cotabar i{flex:1;height:0;border-top:1.5px solid var(--brick);min-width:6px}
-.cotabar .cota-t{padding:0 8px;font:600 .85rem var(--sans);fill:none;white-space:nowrap}
-.stage{background:var(--paper-2);border-radius:var(--r);padding:clamp(18px,4vw,36px) clamp(14px,3vw,28px) 14px}
-.stage-row{aspect-ratio:3/1;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--line)}
-.stage-sofa{transition:width .25s ease-out}
-.stage-sofa img{width:100%;height:auto;mix-blend-mode:multiply;margin-bottom:-2px}
-.stage-cota{margin:12px auto 0;transition:width .25s ease-out}
+.stage{--sh:clamp(180px,26vw,290px);background:var(--paper-2);border-radius:var(--r);min-height:calc(var(--sh) + 56px);display:flex;align-items:center;justify-content:center;padding:28px 20px}
+.stage-sofa{position:relative;isolation:isolate;line-height:0;max-width:100%;background:var(--paper-2)}
+.stage-sofa img{display:block;max-height:var(--sh);max-width:100%;width:auto;height:auto;mix-blend-mode:multiply}
+.tint{position:absolute;inset:0;opacity:.95;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat;pointer-events:none}
 .hero-fig.sofa-fig{padding:0;background:none}
 .hero-fig figcaption{text-align:left}
 .cfg-ref{font-size:.88rem;color:var(--muted);margin:10px 0 0}
@@ -180,6 +176,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .sw{display:flex;gap:12px;flex-wrap:wrap}
 .sw button{width:44px;height:44px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+.sw .sw-orig{background:conic-gradient(#BFAE96 0 25%,#4A4F55 0 50%,#3E5A82 0 75%,#E2DDD0 0)}
 .sw-name{font-size:.93rem;color:var(--muted)}
 .cfg-form input[type=text]{min-height:48px;padding:.6em .9em;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff;width:100%}
 .cfg-form input[type=text]:focus{border-color:var(--ink)}
