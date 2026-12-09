@@ -320,3 +320,10 @@ li[data-open]{cursor:pointer}li[data-open]:hover{border-color:var(--ink)}
 .f-fin img{width:92%;flex:1;min-height:0;object-fit:contain}
 .f-sp.on .f-fin img{animation:finIn .8s cubic-bezier(.2,.8,.2,1)}
 @keyframes finIn{from{transform:scale(.9);opacity:0}}
+
+/* sin recuadros: la elegida hace zoom */
+.f-pk{border:0;border-radius:0;background:none;padding:4px}
+.f-sp.done .f-pk{opacity:.12;transform:scale(.9);filter:blur(1px)}
+.f-sp.done .f-pk.want{opacity:1;filter:none;border:0;box-shadow:none;z-index:2;transform:scale(1.32) translate(var(--tx,0),var(--ty,0));transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s}
+.f-pk:nth-child(odd){--tx:12%}.f-pk:nth-child(even){--tx:-12%}.f-pk:nth-child(-n+2){--ty:12%}.f-pk:nth-child(n+3){--ty:-12%}
+.f-pg{gap:4px}
