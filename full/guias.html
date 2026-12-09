@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guías · Deco Sillones</title>
+<meta name="description" content="Cómo medir, cómo elegir la tela y cómo cuidarla.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="../shared/full.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+  <div class="f-read"></div>
+  <section class="f-page"><div class="wrap">
+    <h1 class="rv">Guías para<br>elegir bien.</h1>
+    <p class="rv" style="--d:.1s">Todo lo que conviene saber antes de pedir tu sofá.</p>
+  </div></section>
+  <section class="sec" style="padding-top:10px"><div class="wrap f-guide">
+    <nav class="f-toc" id="toc"><a href="#medir">Cómo medir</a><a href="#tela">Elegir la tela</a><a href="#cuidado">Cuidarla</a><a href="#envio">Envío y retiro</a></nav>
+    <div>
+      <article class="f-art" id="medir"><h2>Cómo medir tu espacio</h2><p>Con una cinta métrica alcanza. Medí el ancho de la pared donde va el sofá y el fondo disponible, dejando lugar para circular.</p><ul><li>Dejá al menos 60 cm libres frente al sofá.</li><li>Medí también la puerta por donde entra.</li><li>Si dudás, mandanos una foto del lugar.</li></ul><a class="btn btn-ghost" href="medir.html">Ver la guía animada</a></article>
+      <article class="f-art" id="tela"><h2>Elegir la tela</h2><p>Para uso diario con chicos o mascotas conviene chenille o ecocuero. Para un living más decorativo, bouclé, terciopelo o lino. La pana es un punto medio, cálida y resistente.</p><a class="btn btn-ghost" href="index.html#materiales">Comparar materiales</a></article>
+      <article class="f-art" id="cuidado"><h2>Cómo cuidarla</h2><ul><li>Aspirá o cepillá suave una vez por semana.</li><li>Las manchas se tratan enseguida, sin frotar.</li><li>Ecocuero: paño apenas húmedo. Evitá solventes.</li><li>Lejos del sol directo para que el color dure.</li></ul></article>
+      <article class="f-art" id="envio"><h2>Envío y retiro</h2><p>Fabricamos en Zavalla. Enviamos a todo el país o podés retirarlo en el showroom. Te confirmamos el plazo con el presupuesto.</p><a class="btn btn-wa" id="wa" target="_blank" rel="noopener"></a></article>
+    </div>
+  </div></section>
+</main>
+<div id="ftr"></div>
+<script src="../shared/app.js"></script>
+<script src="../shared/full.js"></script>
+<script>
+  DECO.chrome(FULL.nav,'Guías',{full:true});
+  FULL.init();
+  const wa=document.getElementById('wa'); wa.href=DECO.waLink('Hola Deco Sillones! Quiero consultar por envío y plazos.'); wa.innerHTML=DECO.waIcon+'Consultar envío';
+  const rp=document.querySelector('.f-read'), links=[...document.querySelectorAll('#toc a')], arts=links.map(a=>document.querySelector(a.hash));
+  addEventListener('scroll',()=>{ const h=document.documentElement; rp.style.setProperty('--rp',h.scrollTop/(h.scrollHeight-h.clientHeight)); let i=0; arts.forEach((a,k)=>{ if(a.getBoundingClientRect().top<innerHeight*.4) i=k; }); links.forEach((l,k)=>l.classList.toggle('on',k===i)); },{passive:true});
+  FULL.watch();
+</script>
+</body>
+</html>

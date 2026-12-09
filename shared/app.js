@@ -114,6 +114,7 @@
       const def = { model: m.id, w: m.w[2], d: m.d[2], mat: null, col: null, delivery: 'envio', city: '' };
       let acts = '';
       if (mode === 'wa') acts = `<a class="btn btn-wa" href="${waLink(D.quote(def))}" target="_blank" rel="noopener">${WA_ICON}Pedir presupuesto</a>`;
+      if (mode === 'arm') acts = `<a class="btn btn-ghost" href="armador.html?m=${m.id}">Armarlo a mi medida</a><a class="btn btn-wa" href="${waLink(D.quote(def))}" target="_blank" rel="noopener">${WA_ICON}Consultar</a>`;
       if (mode === 'cfg') acts = `<a class="btn btn-ghost" href="#armador" data-pick="${m.id}">Armarlo a mi medida</a>`;
       if (mode === 'page') acts = `<a class="btn btn-ghost" href="modelo.html?m=${m.id}">Ver y armar</a><a class="btn btn-wa" href="${waLink(D.quote(def))}" target="_blank" rel="noopener">${WA_ICON}Consultar</a>`;
       const title = mode === 'page' ? `<a href="modelo.html?m=${m.id}">${m.name}</a>` : m.name;
@@ -131,7 +132,7 @@
   /* armador */
   D.mountConfigurator = function (root, opts) {
     opts = opts || {};
-    const st = { model: opts.model || D.models[0].id, mat: null, col: null, city: '', delivery: 'envio' };
+    const st = { model: opts.model || D.models[0].id, mat: opts.mat || null, col: opts.col || null, city: '', delivery: 'envio' };
     const m0 = D.byId(st.model); st.w = m0.w[2]; st.d = m0.d[2];
     root.innerHTML = `<div class="cfg">
       <div class="cfg-view"><div data-stage></div><p class="cfg-cap" aria-live="polite" data-cap></p><p class="cfg-ref">Imagen de referencia, no está a escala: el ancho y el fondo que elegís se fabrican a pedido. La imagen es solo de referencia: el material y el color que elegís se anotan en el pedido; la elección final la hacés con el taller.</p></div>
@@ -174,11 +175,12 @@
       root.querySelectorAll('[data-sw] button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.t || null) === st.col));
       root.querySelectorAll('[data-mat] button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.m || '') === (st.mat || '')));
       root.querySelectorAll('[data-del] button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.delivery));
+      if (opts.onChange) opts.onChange(st);
     }
     const mb = root.querySelector('[data-models]');
     if (mb) {
       mb.innerHTML = D.models.map((m) => `<button type="button" class="chip" data-id="${m.id}" aria-pressed="false">${m.name}</button>`).join('');
-      mb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.model = b.dataset.id; const m = D.byId(st.model); st.w = m.w[2]; st.d = m.d[2]; sync(); } });
+      mb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.model = b.dataset.id; const m = D.byId(st.model); st.w = m.w[2]; st.d = m.d[2]; sync(); if (opts.onModel) opts.onModel(st.model); } });
     }
     $('[data-mat]').innerHTML = '<button type="button" class="chip" data-m="">Original</button>' + D.materiales.map((x) => `<button type="button" class="chip" data-m="${x.id}" title="${x.k}">${x.n}</button>`).join('');
     $('[data-mat]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.mat = b.dataset.m || null; sync(); } });
@@ -189,6 +191,6 @@
     d.addEventListener('input', () => { st.d = +d.value; sync(); });
     $('#cfg-city').addEventListener('input', (e) => { st.city = e.target.value.trim(); sync(); });
     sync();
-    return { setSel(mat, col) { st.mat = mat || null; if (col) st.col = col; sync(); }, setModel(id) { st.model = id; const m = D.byId(id); st.w = m.w[2]; st.d = m.d[2]; sync(); } };
+    return { state: st, setSel(mat, col) { st.mat = mat || null; if (col) st.col = col; sync(); }, setModel(id) { st.model = id; const m = D.byId(id); st.w = m.w[2]; st.d = m.d[2]; sync(); } };
   };
 })();

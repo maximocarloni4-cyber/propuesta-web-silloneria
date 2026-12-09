@@ -28,7 +28,7 @@
 <script src="../shared/app.js"></script>
 <script src="../shared/full.js"></script>
 <script>
-  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['Armador','modelo.html'],['Cómo medir','medir.html']],'Catálogo',{full:true});
+  DECO.chrome(FULL.nav,'Catálogo',{full:true});
   FULL.init();
   const D = DECO, hex = Object.fromEntries(D.colores.map(c=>[c.n,c.c]));
   DECO.renderModels(document.getElementById('models'),'page');
@@ -37,7 +37,7 @@
   FULL.preload(D.materiales.flatMap(m=>cols.map(c=>D.foto(m.id,c))));
   flt.innerHTML = cols.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cc}">${c}</button>`).join('');
   grid.innerHTML = D.materiales.map((m,i)=>`<article class="f-item rv" style="--d:${(i%3)*.1}s" data-id="${m.id}">
-    <div class="f-card"><img src="${D.foto(m.id,cc)}" alt="Esquinero en ${m.n}" loading="lazy"><img class="off" alt=""></div>
+    <div class="f-card"><img src="${D.foto(m.id,cc)}" alt="Esquinero en ${m.n}" loading="lazy"><img class="off" alt="">${FULL.heart({m:"chaise",mat:m.id,col:cc})}</div>
     <h3><a href="modelo.html?mat=${m.id}&col=Azul">${m.n}</a></h3><p>${m.desc}</p>
     <div class="acts"><a class="btn btn-ghost" href="modelo.html?mat=${m.id}" data-go>Verlo y armarlo</a>
     <a class="btn btn-wa" target="_blank" rel="noopener" data-wa>${D.waIcon}Consultar</a></div></article>`).join('');
@@ -51,6 +51,7 @@
   }
   flt.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; cc=b.dataset.c; flt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); paint();});
   paint();
+  flt.addEventListener('click',()=>setTimeout(()=>{ grid.querySelectorAll('.f-item').forEach(el=>{ const h=el.querySelector('.f-heart'); h.dataset.fav=JSON.stringify({m:'chaise',mat:el.dataset.id,col:cc}); h.setAttribute('aria-pressed',FULL.favs.has({m:'chaise',mat:el.dataset.id,col:cc})); }); },0));
   FULL.watch();
 </script>
 </body>

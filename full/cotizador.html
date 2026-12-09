@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cotizador · Deco Sillones</title>
+<meta name="description" content="Pedí tu presupuesto en cinco pasos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="../shared/full.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+  <section class="f-page"><div class="wrap">
+    <h1 class="rv">Pedí tu<br>presupuesto.</h1>
+    <p class="rv" style="--d:.1s">Cinco pasos y te llega el pedido armado por WhatsApp.</p>
+  </div></section>
+  <section class="sec" style="padding-top:10px"><div class="wrap f-wiz">
+    <div class="f-sticky"><div class="f-card" style="aspect-ratio:3/2"><img id="pv" alt="Vista previa del sofá" style="object-fit:contain;padding:4%"></div><p id="pvCap" style="margin-top:12px;color:var(--muted)"></p></div>
+    <div>
+      <div class="f-bar"><i id="bar"></i></div><div class="f-stepno" id="no"></div>
+      <div class="f-pane on" data-s="0"><h2>¿Qué modelo buscás?</h2><div class="f-opts" id="oM"></div></div>
+      <div class="f-pane" data-s="1"><h2>¿Qué medidas necesitás?</h2>
+        <div class="f-field"><label for="rw">Ancho</label><input type="range" id="rw"><output id="ow"></output></div>
+        <div class="f-field"><label for="rd">Fondo</label><input type="range" id="rd"><output id="od"></output></div></div>
+      <div class="f-pane" data-s="2"><h2>¿En qué material?</h2><div class="f-opts" id="oT"></div></div>
+      <div class="f-pane" data-s="3"><h2>¿Y el color?</h2><div class="sw" id="oC"></div><p id="cNote" style="margin-top:14px;color:var(--muted)"></p></div>
+      <div class="f-pane" data-s="4"><h2>Último paso</h2>
+        <div class="f-field"><label for="city">Tu ciudad</label><input type="text" id="city" placeholder="Ej: Rosario"></div>
+        <div class="f-field"><label>Entrega</label><div class="f-opts"><button type="button" class="f-opt" data-dl="envio" aria-pressed="true"><b>Envío</b><small>A tu domicilio</small></button><button type="button" class="f-opt" data-dl="retiro" aria-pressed="false"><b>Retiro</b><small>En el showroom</small></button></div></div>
+        <ul class="f-sum" id="sum"></ul>
+        <a class="btn btn-wa" id="go" target="_blank" rel="noopener"></a> <span id="heartBox"></span></div>
+      <div class="f-nav"><button type="button" class="btn btn-ghost" id="bk">Atrás</button><button type="button" class="btn btn-wa" id="nx" style="background:var(--ink)">Siguiente</button></div>
+    </div>
+  </div></section>
+</main>
+<div id="ftr"></div>
+<script src="../shared/app.js"></script>
+<script src="../shared/full.js"></script>
+<script>
+  DECO.chrome(FULL.nav,'Cotizador',{full:true});
+  FULL.init();
+  const D = DECO, hex = Object.fromEntries(D.colores.map(c=>[c.n,c.c]));
+  const st = {s:0, m:'chaise', w:null, d:null, mat:null, col:'Azul', city:'', dl:'envio'};
+  const $ = id => document.getElementById(id), panes=[...document.querySelectorAll('.f-pane')];
+  const M = () => D.byId(st.m);
+  const setDims = () => { const m=M(); st.w=m.w[2]; st.d=m.d[2]; [['w','rw','ow'],['d','rd','od']].forEach(([k,r,o])=>{ const i=$(r); i.min=m[k][0]; i.max=m[k][1]; i.value=st[k]; $(o).textContent=st[k]+' cm'; }); };
+  $('oM').innerHTML = D.models.map(m=>`<button type="button" class="f-opt" data-m="${m.id}"><img src="${D.foto(null,'Azul',m.id)}" alt=""><b>${m.name}</b></button>`).join('');
+  $('oT').innerHTML = [{id:null,n:'Original'}].concat(D.materiales).map(t=>`<button type="button" class="f-opt" data-t="${t.id||''}"><b>${t.n}</b><small>${t.desc||'Tela de fábrica'}</small></button>`).join('');
+  function colors(){ const m=M(); const list = m.fotos ? ['Azul','Blanco','Negro','Marrón'] : D.colores.map(c=>c.n); if(!list.includes(st.col)) st.col=list[0]; $('oC').innerHTML = list.map(n=>`<button type="button" data-c="${n}" title="${n}" style="background:${hex[n]||'#ccc'}"></button>`).join(''); $('cNote').textContent = m.fotos ? 'Vas a ver la foto real de cada combinación.' : 'La foto es de referencia; el color elegido va en tu pedido.'; }
+  const tName = () => st.mat ? D.materiales.find(x=>x.id===st.mat).n : 'Original';
+  function msg(){ const m=M(); return 'Hola Deco Sillones! Quiero un presupuesto:\n\u2022 '+m.name+'\n\u2022 Medidas: '+st.w+' x '+st.d+' cm\n\u2022 Material: '+tName()+'\n\u2022 Color: '+st.col+'\n\u2022 '+(st.dl==='envio'?'Envío a '+(st.city||'(ciudad)'):'Retiro en showroom')+'\nGracias!'; }
+  function paint(){
+    const m=M();
+    $('pv').src = D.foto(st.mat,st.col,st.m); $('pvCap').textContent = m.name+' · '+st.w+' x '+st.d+' cm';
+    $('bar').style.setProperty('--w',((st.s+1)/5*100)+'%'); $('no').textContent='PASO '+(st.s+1)+' DE 5';
+    panes.forEach((p,i)=>p.classList.toggle('on',i===st.s));
+    $('bk').style.visibility = st.s? 'visible':'hidden'; $('nx').style.display = st.s===4 ? 'none':'';
+    document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));
+    document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.t||null)===st.mat));
+    document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.col));
+    document.querySelectorAll('[data-dl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dl===st.dl));
+    $('sum').innerHTML = [['Modelo',m.name],['Medidas',st.w+' x '+st.d+' cm'],['Material',tName()],['Color',st.col],['Entrega',st.dl==='envio'?'Envío':'Retiro']].map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('');
+    $('go').href = D.waLink(msg()); $('go').innerHTML = D.waIcon+'Enviar por WhatsApp';
+    $('heartBox').innerHTML = FULL.heart({m:st.m,mat:st.mat,col:M().fotos?st.col:null},'Guardar');
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-m],[data-t],[data-c],[data-dl]'); if(!b) return;
+    if(b.dataset.m){ st.m=b.dataset.m; setDims(); colors(); }
+    else if('t' in b.dataset){ st.mat=b.dataset.t||null; }
+    else if(b.dataset.c){ st.col=b.dataset.c; }
+    else if(b.dataset.dl){ st.dl=b.dataset.dl; }
+    paint();
+  });
+  $('rw').oninput=e=>{ st.w=+e.target.value; $('ow').textContent=st.w+' cm'; paint(); };
+  $('rd').oninput=e=>{ st.d=+e.target.value; $('od').textContent=st.d+' cm'; paint(); };
+  $('city').oninput=e=>{ st.city=e.target.value; paint(); };
+  $('nx').onclick=()=>{ st.s=Math.min(4,st.s+1); paint(); };
+  $('bk').onclick=()=>{ st.s=Math.max(0,st.s-1); paint(); };
+  setDims(); colors(); paint();
+  FULL.watch();
+</script>
+</body>
+</html>

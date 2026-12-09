@@ -18,11 +18,11 @@
     <p class="rv" style="--d:.1s">Con papel, una cinta métrica y cinco minutos alcanza.</p>
   </div></section>
   <section class="sec" style="padding-top:20px"><div class="wrap f-medir">
-    <svg class="f-plan" id="plan" viewBox="0 0 520 300" role="img" aria-label="Plano de un living con cotas de ancho y fondo">
+    <svg class="f-plan" id="plan" viewBox="0 0 570 300" role="img" aria-label="Plano de un living con cotas de ancho y fondo">
       <rect class="sf" x="90" y="90" width="260" height="70" rx="10"/><rect class="sf" x="300" y="150" width="50" height="70" rx="8"/>
-      <path class="ln" style="--len:1400" d="M40 40H480V260H40Z"/>
-      <path class="ct" style="--dl:1.4s" d="M40 20H480M40 12V28M480 12V28"/><text x="260" y="14" text-anchor="middle" style="--dl:2.2s">ancho</text>
-      <path class="ct" style="--dl:1.8s" d="M500 40V260M492 40H508M492 260H508"/><text x="500" y="156" text-anchor="middle" transform="rotate(90 500 156)" dy="-14" style="--dl:2.6s">fondo</text>
+      <path class="ln" pathLength="1" d="M40 40H480V260H40Z"/>
+      <path class="ct" pathLength="1" style="--dl:1.4s" d="M40 20H480M40 12V28M480 12V28"/><text x="260" y="14" text-anchor="middle" style="--dl:2.2s">ancho</text>
+      <path class="ct" pathLength="1" style="--dl:1.8s" d="M500 40V260M492 40H508M492 260H508"/><text x="534" y="150" text-anchor="middle" transform="rotate(90 534 150)" style="--dl:2.6s">fondo</text>
     </svg>
     <div>
       <ul class="f-check">
@@ -39,7 +39,7 @@
 <script src="../shared/app.js"></script>
 <script src="../shared/full.js"></script>
 <script>
-  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['Armador','modelo.html'],['Cómo medir','medir.html']],'Cómo medir',{full:true});
+  DECO.chrome(FULL.nav,'Guías',{full:true});
   FULL.init();
   const D = DECO, hex = Object.fromEntries(D.colores.map(c=>[c.n,c.c]));
   const wa = document.getElementById('wa'); wa.href = D.waLink('Hola Deco Sillones! Quiero pedir un sofá a medida. Mis medidas son: ancho __ cm y fondo __ cm.'); wa.innerHTML = D.waIcon+'Mandanos tus medidas';
