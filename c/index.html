@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deco Sillones · Armá tu sofá a medida</title>
+<meta name="description" content="Armá tu sofá: elegí modelo, medidas y color, y pedí el presupuesto por WhatsApp. Fabricado en Zavalla, enviado a todo el país.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+  <section class="hero" id="armador" style="padding-bottom:clamp(32px,5vw,56px)">
+    <div class="wrap">
+      <h1 class="display" style="max-width:16ch;margin-bottom:14px">Armá tu sofá a tu medida.</h1>
+      <p class="lead" style="margin-bottom:32px">Movés el ancho y el fondo, elegís el color y nos mandás el pedido por WhatsApp. Te respondemos con precio y plazo.</p>
+      <div id="cfgRoot"></div>
+    </div>
+  </section>
+
+  <div class="strip"><div class="wrap"><ul>
+    <li><b>Envíos a todo el país</b><span>Desde Zavalla hasta tu casa.</span></li>
+    <li><b>Entrega inmediata</b><span>Con stock en Casilda y alrededores.</span></li>
+    <li><b>Cuotas sin interés</b><span>Consultá las vigentes.</span></li>
+  </ul></div></div>
+
+  <section class="sec" id="modelos"><div class="wrap">
+    <div class="sec-head"><h2>Empezá desde un modelo</h2><p>Tocá "Armarlo a mi medida" y se carga arriba.</p></div>
+    <div class="models" id="models"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0" id="showroom"><div class="wrap">
+    <div class="showroom">
+      <div class="brick"><div class="sign">Deco Sillones</div></div>
+      <div class="info">
+        <h2>¿Preferís verlo en persona</h2>
+        <address>Sarmiento 2999<br>Zavalla, Santa Fe</address>
+        <p>Pasá por el showroom y sentate en los modelos. Para los horarios, escribinos.</p>
+        <div class="acts"><a class="btn btn-ghost" href="https://maps.app.goo.gl/nrvn7W4eiM5Wa86t8" target="_blank" rel="noopener">Cómo llegar</a></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<div id="ftr"></div>
+<script src="../shared/app.js"></script>
+<script>
+  DECO.chrome([['Armá tu sofá','#armador'],['Modelos','#modelos'],['Showroom','#showroom']]);
+  const cfg = DECO.mountConfigurator(document.getElementById('cfgRoot'),{model:'clasico'});
+  DECO.renderModels(document.getElementById('models'),'cfg',{onPick:(id)=>cfg.setModel(id)});
+</script>
+</body>
+</html>

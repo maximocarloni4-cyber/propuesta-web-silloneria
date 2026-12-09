@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deco Sillones · Propuestas de web</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/styles.css">
+<style>
+  .opt{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:32px 0;border-top:1px solid var(--line)}
+  .opt:last-child{border-bottom:1px solid var(--line)}
+  .opt .l{font-family:var(--serif);font-size:4rem;line-height:1;color:var(--brick);min-width:1.2ch}
+  .opt h2{font-size:1.9rem;margin-bottom:6px}
+  .opt p{font-size:.98rem;color:var(--graphite)}
+  .opt .tag{font-size:.9rem;color:var(--muted);margin-top:6px}
+  @media(max-width:700px){.opt{grid-template-columns:auto 1fr}.opt .btn{grid-column:1/-1;justify-content:center}}
+</style>
+</head>
+<body>
+<main class="sec"><div class="wrap" style="max-width:900px">
+  <h1 class="display" style="font-size:clamp(2.4rem,5vw,4rem)">Tres propuestas de web para Deco Sillones</h1>
+  <p class="lead" style="margin:16px 0 36px">Comparten el mismo diseño. Cambia cuánto trabajo piden y cuánto ayudan a vender.</p>
+  <div>
+    <div class="opt"><span class="l" aria-hidden="true">A</span><div><h2>Landing con catálogo</h2><p>Una página con los modelos y un botón de WhatsApp en cada uno. La más simple y rápida.</p><p class="tag">Ideal si quieren estar en línea ya.</p></div><a class="btn btn-ghost" href="a/index.html">Ver propuesta</a></div>
+    <div class="opt"><span class="l" aria-hidden="true">B</span><div><h2>Sitio con catálogo y fichas</h2><p>Inicio, catálogo y una ficha por modelo con su armador. Más completo, y mejor para aparecer en Google.</p><p class="tag">Ideal si quieren crecer el catálogo.</p></div><a class="btn btn-ghost" href="b/index.html">Ver propuesta</a></div>
+    <div class="opt"><span class="l" aria-hidden="true">C</span><div><h2>Landing con armador de sofá</h2><p>El cliente arma su sofá (modelo, medidas, color) y el pedido llega a WhatsApp ya escrito.</p><p class="tag">Ideal para vender la fabricación a medida.</p></div><a class="btn btn-ghost" href="c/index.html">Ver propuesta</a></div>
+  </div>
+  <p class="note" style="margin-top:32px">Pendiente: el número de WhatsApp real y confirmar con el dueño los rangos de medidas y colores de referencia del armador.</p>
+</div></main>
+</body>
+</html>

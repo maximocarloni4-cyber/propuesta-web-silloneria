@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo · Deco Sillones</title>
+<meta name="description" content="Sofás, sofás cama, esquineros y sillones relax a medida. Deco Sillones, Zavalla.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+  <section class="sec" style="padding-bottom:0"><div class="wrap">
+    <h1 class="display" style="font-size:clamp(2.4rem,5vw,4.2rem)">Catálogo</h1>
+    <p class="lead" style="margin-top:14px">Todos se fabrican a medida. Entrá a un modelo para armarlo.</p>
+  </div></section>
+  <section class="sec"><div class="wrap"><div class="models" id="models"></div></div></section>
+</main>
+<div id="ftr"></div>
+<script src="../shared/app.js"></script>
+<script>
+  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['A medida','modelo.html?m=clasico'],['Showroom','index.html#showroom']],'Catálogo');
+  DECO.renderModels(document.getElementById('models'),'page');
+</script>
+</body>
+</html>

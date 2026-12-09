@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deco Sillones · Sofás a medida en Zavalla</title>
+<meta name="description" content="Fabricamos sofás, esquineros y sillones a medida en Zavalla, Santa Fe. Envíos a todo el país.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="display">Sofás hechos en Zavalla, a la medida de tu living.</h1>
+        <p class="lead">Fabricamos sofás, esquineros y sillones en nuestro taller. Elegí un modelo, ajustá las medidas y pedí el presupuesto por WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="catalogo.html" style="background:var(--ink);color:var(--paper)">Ver el catálogo</a>
+          <a class="btn btn-wa" id="heroWa" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+      <figure class="hero-fig sofa-fig" id="heroFig" style="margin:0"></figure>
+    </div>
+  </section>
+
+  <div class="strip"><div class="wrap"><ul>
+    <li><b>Envíos a todo el país</b><span>Desde Zavalla hasta tu casa.</span></li>
+    <li><b>Entrega inmediata</b><span>Con stock en Casilda y alrededores.</span></li>
+    <li><b>Cuotas sin interés</b><span>Consultá las vigentes.</span></li>
+  </ul></div></div>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><h2>Los más pedidos</h2><a class="btn btn-ghost" href="catalogo.html">Ver todos</a></div>
+    <div class="models" id="models"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)" id="made">
+    <h2>Un sofá tuyo, no uno de catálogo.</h2>
+    <div>
+      <p class="lead">Cada pedido se fabrica con el ancho y el fondo de tu espacio. Si tu living es chico, lo hacemos compacto. Si es grande, un esquinero que lo aproveche.</p>
+      <p style="margin-top:16px" class="muted">Pasanos las medidas y te decimos cómo queda.</p>
+      <a class="btn btn-ghost" style="margin-top:22px" href="modelo.html?m=clasico">Probar el armador</a>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0" id="showroom"><div class="wrap">
+    <div class="showroom">
+      <div class="brick"><div class="sign">Deco Sillones</div></div>
+      <div class="info">
+        <h2>Pasá a probarlos</h2>
+        <address>Sarmiento 2999<br>Zavalla, Santa Fe</address>
+        <p>Sentate en los sofás antes de decidir. Para saber los horarios, escribinos.</p>
+        <div class="acts"><a class="btn btn-ghost" href="https://maps.app.goo.gl/nrvn7W4eiM5Wa86t8" target="_blank" rel="noopener">Cómo llegar</a></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<div id="ftr"></div>
+<script src="../shared/app.js"></script>
+<script>
+  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['A medida','modelo.html?m=clasico'],['Showroom','#showroom']],'Inicio');
+  const el = document.getElementById('models');
+  DECO.renderModels(el,'page');
+  el.querySelectorAll('.model').forEach((n,i)=>{ if(i>2) n.remove(); n.classList.remove('wide'); });
+  const hf = document.getElementById('heroFig'); hf.innerHTML = DECO.heroFig('chaise','Esquinero con chaise de 3,20 m, a medida.');
+  const h = document.getElementById('heroWa');
+  h.href = DECO.waLink('Hola Deco Sillones! Quiero pedir presupuesto por un sofá a medida.');
+  h.innerHTML = DECO.waIcon + 'Escribinos';
+  if (innerWidth < 800) document.getElementById('made').style.gridTemplateColumns = '1fr';
+</script>
+</body>
+</html>
