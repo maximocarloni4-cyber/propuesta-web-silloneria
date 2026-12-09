@@ -55,11 +55,11 @@
   /* Escena: el sofá de frente. La imagen NO está a escala; el color se aproxima
      teñiendo solo la silueta del sofá (la luz y la sombra de la foto se conservan). */
   D.stage = function (m, mat, col) {
-    const k = D.mask(m), sh = k.replace('.mask.', '.shade.') + '?v=4';
+    const k = D.mask(m), sh = k.replace('.mask.', '.shade.') + '?v=5';
     let lay = '', cls = '';
-    if (mat && col) {
+    if (col) {
       cls = ' on';
-      lay = `<i class="l-c" style="background:${col.c}"></i><i class="l-s" style="background-image:url('${sh}')"></i><i class="l-t" style="background-image:url('${BASE}assets/tex-${mat.tex}.png?v=2');background-size:${mat.size}px;opacity:${mat.op}"></i>`;
+      lay = `<i class="l-c" style="background:${col.c}"></i><i class="l-s" style="background-image:url('${sh}')"></i>`;
     }
     return `<div class="stage"><div class="stage-sofa${cls}" style="--mk:url('${k}')"><img src="${D.photo(m)}" alt="${m.name}, imagen de referencia">${lay}</div></div>`;
   };
@@ -110,7 +110,7 @@
   D.renderModels = function (el, mode, opts) {
     opts = opts || {};
     el.innerHTML = D.models.map((m) => {
-      const def = { model: m.id, w: m.w[2], d: m.d[2], mat: null, col: 'Beige', delivery: 'envio', city: '' };
+      const def = { model: m.id, w: m.w[2], d: m.d[2], mat: null, col: null, delivery: 'envio', city: '' };
       let acts = '';
       if (mode === 'wa') acts = `<a class="btn btn-wa" href="${waLink(D.quote(def))}" target="_blank" rel="noopener">${WA_ICON}Pedir presupuesto</a>`;
       if (mode === 'cfg') acts = `<a class="btn btn-ghost" href="#armador" data-pick="${m.id}">Armarlo a mi medida</a>`;
@@ -130,10 +130,10 @@
   /* armador */
   D.mountConfigurator = function (root, opts) {
     opts = opts || {};
-    const st = { model: opts.model || D.models[0].id, mat: null, col: 'Beige', city: '', delivery: 'envio' };
+    const st = { model: opts.model || D.models[0].id, mat: null, col: null, city: '', delivery: 'envio' };
     const m0 = D.byId(st.model); st.w = m0.w[2]; st.d = m0.d[2];
     root.innerHTML = `<div class="cfg">
-      <div class="cfg-view"><div data-stage></div><p class="cfg-cap" aria-live="polite" data-cap></p><p class="cfg-ref">Imagen de referencia, no está a escala: el ancho y el fondo que elegís se fabrican a pedido. El material y el color se simulan de forma aproximada; la elección final la hacés con el taller.</p></div>
+      <div class="cfg-view"><div data-stage></div><p class="cfg-cap" aria-live="polite" data-cap></p><p class="cfg-ref">Imagen de referencia, no está a escala: el ancho y el fondo que elegís se fabrican a pedido. El color se simula de forma aproximada y el material no cambia la imagen; la elección final la hacés con el taller.</p></div>
       <form class="cfg-form" onsubmit="return false">
         ${opts.fixedModel ? '' : '<fieldset><legend>Modelo</legend><div class="chips" data-models></div></fieldset>'}
         <div class="rng"><div class="row"><label for="cfg-w" class="lbl">Ancho</label><output data-wo></output></div><input id="cfg-w" type="range" step="5"><small><span data-wmin></span><span data-wmax></span></small></div>
@@ -159,15 +159,15 @@
       $('[data-dmin]').textContent = m.d[0] + ' cm'; $('[data-dmax]').textContent = m.d[1] + ' cm';
       w.setAttribute('aria-valuetext', st.w + ' centímetros'); d.setAttribute('aria-valuetext', st.d + ' centímetros');
       $('[data-wo]').textContent = st.w + ' cm'; $('[data-do]').textContent = st.d + ' cm';
-      const key = m.id + '|' + st.mat + '|' + st.col;
-      if (shownImg !== key) { $('[data-stage]').innerHTML = D.stage(m, D.materiales.find((x) => x.id === st.mat), D.colores.find((x) => x.n === st.col)); shownImg = key; }
+      const key = m.id + '|' + st.col;
+      if (shownImg !== key) { $('[data-stage]').innerHTML = D.stage(m, null, D.colores.find((x) => x.n === st.col)); shownImg = key; }
       $('[data-cap]').innerHTML = `<b>${m.name}</b> · ${st.w} x ${st.d} cm`;
-      $('[data-swn]').textContent = st.mat ? st.col : 'Colores disponibles al elegir un material';
-      root.querySelector('[data-sw]').classList.toggle('off', !st.mat);
+      $('[data-swn]').textContent = st.col || 'Original';
+      
       $('[data-send]').href = waLink(D.quote(st));
       const mb = root.querySelector('[data-models]');
       if (mb) mb.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === st.model));
-      root.querySelectorAll('[data-sw] button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === st.col));
+      root.querySelectorAll('[data-sw] button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.t || null) === st.col));
       root.querySelectorAll('[data-mat] button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.m || '') === (st.mat || '')));
       root.querySelectorAll('[data-del] button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.delivery));
     }
@@ -178,8 +178,8 @@
     }
     $('[data-mat]').innerHTML = '<button type="button" class="chip" data-m="">Original</button>' + D.materiales.map((x) => `<button type="button" class="chip" data-m="${x.id}" title="${x.k}">${x.n}</button>`).join('');
     $('[data-mat]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.mat = b.dataset.m || null; sync(); } });
-    $('[data-sw]').innerHTML = D.colores.map((c) => `<button type="button" data-t="${c.n}" style="background:${c.c}" aria-label="${c.n}" title="${c.n}" aria-pressed="false"></button>`).join('');
-    $('[data-sw]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.col = b.dataset.t; if (!st.mat) st.mat = D.materiales[0].id; sync(); } });
+    $('[data-sw]').innerHTML = [{ n: '', c: '' }].concat(D.colores).map((c) => `<button type="button" data-t="${c.n}" class="${c.c ? '' : 'sw-orig'}" style="${c.c ? 'background:' + c.c : ''}" aria-label="${c.n}" title="${c.n}" aria-pressed="false"></button>`).join('');
+    $('[data-sw]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.col = b.dataset.t || null; sync(); } });
     $('[data-del]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.delivery = b.dataset.v; sync(); } });
     w.addEventListener('input', () => { st.w = +w.value; sync(); });
     d.addEventListener('input', () => { st.d = +d.value; sync(); });

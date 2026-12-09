@@ -201,3 +201,5 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .l-s{background-size:100% 100%;mix-blend-mode:multiply}
 .l-t{mix-blend-mode:soft-light}
 .sw.off button{opacity:.55}
+
+.sw .sw-orig{background:conic-gradient(#BFAE96 0 25%,#4A4F55 0 50%,#3E5A82 0 75%,#E2DDD0 0)}
