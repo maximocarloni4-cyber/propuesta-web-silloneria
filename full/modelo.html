@@ -41,6 +41,7 @@
     history.replaceState(null,'','modelo.html?m='+mm.id+(it.mat?'&mat='+it.mat:'')+(it.col?'&col='+encodeURIComponent(it.col):''));
     document.title = mm.name + ' · Deco Sillones';
   }});
+  FULL.load = (it)=>{ cfg.setModel(it.m); cfg.setSel(it.mat||null, it.col||null); scrollTo({top:0,behavior:'smooth'}); };
   FULL.watch();
 </script>
 </body>

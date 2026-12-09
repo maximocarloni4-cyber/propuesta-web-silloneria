@@ -72,7 +72,7 @@
     document.querySelectorAll('[data-favcount]').forEach((n) => { n.textContent = l.length; n.hidden = !l.length; });
     document.querySelectorAll('.f-heart').forEach((b) => b.setAttribute('aria-pressed', F.favs.has(JSON.parse(b.dataset.fav))));
     const box = document.getElementById('favList'); if (!box) return;
-    box.innerHTML = l.length ? l.map((it, i) => `<li><img src="${D.foto(it.mat, it.col, it.m)}" alt=""><span>${label(it)}</span><button type="button" data-rm="${i}" aria-label="Quitar">\u00d7</button></li>`).join('') : '<li class="empty">Guardá combinaciones con el corazón y mandalas todas juntas por WhatsApp.</li>';
+    box.innerHTML = l.length ? l.map((it, i) => `<li data-open="${i}" title="Ver en el armador"><img src="${D.foto(it.mat, it.col, it.m)}" alt=""><span>${label(it)}</span><button type="button" data-rm="${i}" aria-label="Quitar">\u00d7</button></li>`).join('') : '<li class="empty">Guardá combinaciones con el corazón y mandalas todas juntas por WhatsApp.</li>';
     const go = document.getElementById('favGo');
     go.hidden = !l.length;
     go.href = D.waLink('Hola Deco Sillones! Me interesan estas opciones:\n' + l.map((it) => '\u2022 ' + label(it)).join('\n') + '\n\u00bfMe pasan precio y plazo? Gracias!');
@@ -88,7 +88,8 @@
     document.body.append(bk, dr);
     const open = (v) => { dr.classList.toggle('on', v); bk.classList.toggle('on', v); };
     btn.addEventListener('click', () => open(true)); bk.addEventListener('click', () => open(false));
-    dr.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) open(false); if (e.target.closest('[data-clear]')) F.favs.clear(); const r = e.target.closest('[data-rm]'); if (r) { const l = read(); l.splice(+r.dataset.rm, 1); localStorage.setItem(KEY, JSON.stringify(l)); F.renderFavs(); } });
+    dr.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) open(false); if (e.target.closest('[data-clear]')) F.favs.clear(); const op = e.target.closest('[data-open]'); if (op && !e.target.closest('[data-rm]')) { const it = read()[+op.dataset.open]; if (F.load) { F.load(it); open(false); } else location.href = 'modelo.html?m=' + it.m + (it.mat ? '&mat=' + it.mat : '') + (it.col ? '&col=' + encodeURIComponent(it.col) : ''); return; }
+      const r = e.target.closest('[data-rm]'); if (r) { const l = read(); l.splice(+r.dataset.rm, 1); localStorage.setItem(KEY, JSON.stringify(l)); F.renderFavs(); } });
     document.addEventListener('click', (e) => { const h = e.target.closest('.f-heart'); if (!h) return; F.favs.toggle(JSON.parse(h.dataset.fav)); const b = h.querySelector('span'); if (b) { b.classList.remove('beat'); void b.offsetWidth; b.classList.add('beat'); } });
     F.renderFavs();
   };

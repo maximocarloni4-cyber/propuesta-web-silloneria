@@ -302,3 +302,4 @@ body.full.leaving{opacity:0;transition-duration:.25s}
 .f-art ul{padding-left:20px}
 .f-art .btn{margin-top:10px}
 @media(max-width:900px){.f-guide{grid-template-columns:1fr}.f-toc{display:none}}
+li[data-open]{cursor:pointer}li[data-open]:hover{border-color:var(--ink)}
