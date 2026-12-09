@@ -58,12 +58,12 @@
   </div></section>
 
   <section class="sec f-story" style="padding-top:0"><div class="wrap">
-    <div class="f-sticky"><div class="f-card" style="aspect-ratio:3/2"><img id="stImg" alt="Esquinero con chaise" style="object-fit:contain;padding:4%"></div></div>
+    <div class="f-sticky"><div class="f-stage" id="stg"></div></div>
     <div class="f-steps">
-      <div class="f-step" data-mat="original"><b>01</b><h2>Elegís el modelo</h2><p>Cinco modelos, todos a tu medida.</p></div>
-      <div class="f-step" data-mat="pana"><b>02</b><h2>Probás materiales</h2><p>Pana, lino, chenille, bouclé, terciopelo o ecocuero.</p></div>
-      <div class="f-step" data-mat="terciopelo"><b>03</b><h2>Le das tu color</h2><p>Azul, blanco, negro o marrón, con foto real.</p></div>
-      <div class="f-step" data-mat="ecocuero"><b>04</b><h2>Lo pedís por WhatsApp</h2><p>Te respondemos con precio y plazo.</p></div>
+      <div class="f-step"><b>01</b><h2>Elegís el modelo</h2><p>Cinco modelos, todos a tu medida.</p></div>
+      <div class="f-step"><b>02</b><h2>Probás materiales</h2><p>Pana, lino, chenille, bouclé, terciopelo o ecocuero.</p></div>
+      <div class="f-step"><b>03</b><h2>Le das tu color</h2><p>Azul, blanco, negro o marrón, con foto real.</p></div>
+      <div class="f-step"><b>04</b><h2>Lo pedís por WhatsApp</h2><p>Te respondemos con precio y plazo.</p></div>
     </div>
   </div></section>
 
@@ -206,10 +206,22 @@
   // modelos
   DECO.renderModels(document.getElementById('models'),'page');
   document.querySelectorAll('#models .model').forEach((n,i)=>{ n.classList.add('rv'); n.style.setProperty('--d',(i%3)*.1+'s'); });
-  // historia en scroll
-  const stImg=document.getElementById('stImg'); stImg.src=D.foto('original','Azul','chaise');
-  const sio=new IntersectionObserver(es=>es.forEach(e=>{ e.target.classList.toggle('on',e.isIntersecting); if(e.isIntersecting) stImg.src=D.foto(e.target.dataset.mat,['Azul','Marrón','Negro','Blanco'][[...e.target.parentNode.children].indexOf(e.target)],'chaise'); }),{rootMargin:'-45% 0px -45% 0px'});
+  // historia en scroll: modelo -> material -> color -> WhatsApp
+  const stg=document.getElementById('stg'), pick={m:'chaise',t:'terciopelo',c:'Negro'};
+  const sm=['chaise','sillon','dos','puff'].map(id=>D.byId(id)), st_t=['lino','pana','terciopelo','ecocuero'].map(id=>D.materiales.find(x=>x.id===id)), st_c=['Azul','Blanco','Negro','Marrón'];
+  const cell=(img,label,on)=>`<div class="f-pk${on?' want':''}"><img src="${img}" alt=""><span>${label}</span></div>`;
+  stg.innerHTML=`
+    <div class="f-sp" data-s="0"><div class="f-pg g2">${sm.map(m=>cell(D.foto(null,'Azul',m.id),m.name,m.id===pick.m)).join('')}</div></div>
+    <div class="f-sp" data-s="1"><div class="f-pg g2">${st_t.map(t=>cell(D.foto(t.id,'Azul','chaise'),t.n,t.id===pick.t)).join('')}</div></div>
+    <div class="f-sp" data-s="2"><div class="f-pg g2">${st_c.map(c=>cell(D.foto(pick.t,c,'chaise'),c,c===pick.c)).join('')}</div></div>
+    <div class="f-sp" data-s="3"><div class="f-fin"><img src="${D.foto(pick.t,pick.c,'chaise')}" alt="Esquinero en terciopelo negro"><a class="btn btn-wa" target="_blank" rel="noopener" href="${D.waLink('Hola Deco Sillones! Quiero un esquinero con chaise en terciopelo, color negro.')}">${D.waIcon}Pedir presupuesto</a></div></div>`;
+  let cur=-1, tm;
+  function showStep(i){ if(i===cur) return; cur=i; clearTimeout(tm);
+    stg.querySelectorAll('.f-sp').forEach((p,k)=>{ p.classList.toggle('on',k===i); p.classList.remove('done'); });
+    tm=setTimeout(()=>{ if(cur===i) stg.querySelector('.f-sp[data-s="'+i+'"]').classList.add('done'); },900); }
+  const sio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) showStep([...e.target.parentNode.children].indexOf(e.target)); }),{rootMargin:'-45% 0px -45% 0px'});
   document.querySelectorAll('.f-step').forEach(n=>sio.observe(n));
+  document.querySelectorAll('.f-step')[0] && showStep(0);
   // comparador
   const cols = ['Azul','Blanco','Negro','Marrón'];
   const optList = [['original','Original']].concat(D.materiales.map(m=>[m.id,m.n]));
