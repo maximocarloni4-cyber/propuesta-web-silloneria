@@ -122,11 +122,11 @@ p{max-width:62ch}
 /* telas simuladas: sirven para el recuadro de muestra y, con máscara, sobre el sofá */
 
 /* imágenes de sillones de frente */
-.ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--paper-2)}
+.ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#fff}
 .ph.cut{display:flex;align-items:center;justify-content:center;padding:8%}
 .ph.cut img{max-width:100%;max-height:100%;width:auto;height:auto;mix-blend-mode:multiply}
-.stage{--sh:clamp(180px,26vw,290px);background:var(--paper-2);border-radius:var(--r);min-height:calc(var(--sh) + 56px);display:flex;align-items:center;justify-content:center;padding:28px 20px}
-.stage-sofa{position:relative;isolation:isolate;line-height:0;max-width:100%;background:var(--paper-2)}
+.stage{--sh:clamp(180px,26vw,290px);background:#fff;border:1px solid var(--line, #e4e0d8);border-radius:var(--r);min-height:calc(var(--sh) + 56px);display:flex;align-items:center;justify-content:center;padding:28px 20px}
+.stage-sofa{position:relative;isolation:isolate;line-height:0;max-width:100%;background:#fff}
 .stage-sofa img{display:block;max-height:var(--sh);max-width:100%;width:auto;height:auto;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat}
 .hero-fig.sofa-fig{padding:0;background:none}
 .hero-fig figcaption{text-align:left}
