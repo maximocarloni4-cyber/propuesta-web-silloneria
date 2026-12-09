@@ -18,27 +18,20 @@
     <dl class="spec" id="spec"></dl>
   </div></section>
   <section class="sec" style="padding-top:0"><div class="wrap" id="cfgRoot"></div></section>
-  <section class="sec" style="padding-top:0"><div class="wrap">
-    <div class="sec-head"><h2>Otros modelos</h2><a class="btn btn-ghost" href="catalogo.html">Ver el catálogo</a></div>
-    <div class="models" id="models"></div>
-  </div></section>
 </main>
 <div id="ftr"></div>
 <script src="../shared/app.js"></script>
 <script>
-  const id = new URLSearchParams(location.search).get('m') || 'clasico';
+  const id = new URLSearchParams(location.search).get('m') || 'chaise';
   const m = DECO.byId(id);
   document.title = m.name + ' · Deco Sillones';
-  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['A medida','modelo.html?m=clasico'],['Showroom','index.html#showroom']], id==='clasico'?'A medida':'Catálogo');
+  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['A medida','modelo.html?m=chaise'],['Showroom','index.html#showroom']], id==='chaise'?'A medida':'Catálogo');
   document.getElementById('crumb').textContent = m.name;
   document.getElementById('title').textContent = m.name;
   document.getElementById('long').textContent = m.long;
   document.getElementById('spec').innerHTML =
     `<dt>Ancho</dt><dd>de ${m.w[0]} a ${m.w[1]} cm</dd><dt>Fondo</dt><dd>de ${m.d[0]} a ${m.d[1]} cm</dd><dt>Fabricación</dt><dd>A medida, en Zavalla</dd><dt>Entrega</dt><dd>Envío a todo el país o retiro en showroom</dd>`;
   DECO.mountConfigurator(document.getElementById('cfgRoot'),{model:id,fixedModel:true});
-  const el = document.getElementById('models');
-  DECO.renderModels(el,'page');
-  el.querySelectorAll('.model').forEach(n=>{ if(n.querySelector('h3 a').getAttribute('href').endsWith('='+id)) n.remove(); n.classList.remove('wide'); });
 </script>
 </body>
 </html>

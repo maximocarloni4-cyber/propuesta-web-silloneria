@@ -19,7 +19,7 @@
         <p class="lead">Fabricamos cada sofá en nuestro taller y lo enviamos a todo el país. Contanos qué necesitás y te pasamos el presupuesto por WhatsApp.</p>
         <div class="hero-actions">
           <a class="btn btn-wa" id="heroWa" target="_blank" rel="noopener"></a>
-          <a class="btn btn-ghost" href="#modelos">Ver modelos</a>
+          <a class="btn btn-ghost" href="#modelos">Ver el modelo</a>
         </div>
       </div>
       <figure class="hero-fig sofa-fig" id="heroFig" style="margin:0"></figure>
@@ -64,7 +64,7 @@
   DECO.chrome([['Modelos','#modelos'],['Cómo se pide','#como'],['Showroom','#showroom']]);
   DECO.renderModels(document.getElementById('models'),'wa');
   const m = DECO.byId('paris');
-  const hf = document.getElementById('heroFig'); hf.innerHTML = DECO.heroFig('clasico','Esquinero a medida. Cada sofá se fabrica al ancho que pedís.');
+  const hf = document.getElementById('heroFig'); hf.innerHTML = DECO.heroFig('chaise','Esquinero a medida. Cada sofá se fabrica al ancho que pedís.');
   const h = document.getElementById('heroWa');
   h.href = DECO.waLink('Hola Deco Sillones! Quiero pedir presupuesto por un sofá a medida.');
   h.innerHTML = DECO.waIcon + 'Pedir presupuesto';
