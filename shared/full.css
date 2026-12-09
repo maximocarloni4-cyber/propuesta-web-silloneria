@@ -340,3 +340,10 @@ li[data-open]{cursor:pointer}li[data-open]:hover{border-color:var(--ink)}
 .f-sp.done .f-pk.want span{opacity:0}
 .f-stage .f-cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:var(--serif);font-size:1.5rem;opacity:0;transform:translateY(8px);transition:opacity .5s .7s,transform .5s .7s;z-index:3;pointer-events:none}
 .f-sp.done .f-cap{opacity:1;transform:none}
+
+/* plano de medidas rápido (~0,5 s en total) */
+.f-plan.rv{transition-duration:.3s}
+.f-plan.in .ln{animation:draw .3s ease-out forwards;animation-delay:0s}
+.f-plan.in .sf{animation:fade .2s .15s forwards}
+.f-plan.in .ct{animation:draw .25s ease-out forwards;animation-delay:.2s}
+.f-plan.in .ct+text,.f-plan.in text{animation:fade .15s forwards;animation-delay:.35s}
