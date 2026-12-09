@@ -216,12 +216,20 @@
     <div class="f-sp" data-s="2"><div class="f-pg g2">${st_c.map(c=>cell(D.foto(pick.t,c,'chaise'),c,c===pick.c)).join('')}</div></div>
     <div class="f-sp" data-s="3"><div class="f-fin"><img src="${D.foto(pick.t,pick.c,'chaise')}" alt="Esquinero en terciopelo negro"><a class="btn btn-wa" target="_blank" rel="noopener" href="${D.waLink('Hola Deco Sillones! Quiero un esquinero con chaise en terciopelo, color negro.')}">${D.waIcon}Pedir presupuesto</a></div></div>`;
   let cur=-1, tm;
+  const steps=[...document.querySelectorAll('.f-step')], box=document.querySelector('.f-steps');
   function showStep(i){ if(i===cur) return; cur=i; clearTimeout(tm);
+    steps.forEach((n,k)=>n.classList.toggle('on',k===i));
     stg.querySelectorAll('.f-sp').forEach((p,k)=>{ p.classList.toggle('on',k===i); p.classList.remove('done'); });
-    tm=setTimeout(()=>{ if(cur===i) stg.querySelector('.f-sp[data-s="'+i+'"]').classList.add('done'); },900); }
-  const sio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) showStep([...e.target.parentNode.children].indexOf(e.target)); }),{rootMargin:'-45% 0px -45% 0px'});
-  document.querySelectorAll('.f-step').forEach(n=>sio.observe(n));
-  document.querySelectorAll('.f-step')[0] && showStep(0);
+    tm=setTimeout(()=>{ if(cur===i) stg.querySelector('.f-sp[data-s="'+i+'"]').classList.add('done'); },750); }
+  let tick=false;
+  function storyUpdate(){ tick=false;
+    const r=box.getBoundingClientRect(), p=(innerHeight*.5-r.top)/r.height;   // 0..1 a lo largo de los pasos
+    let t=p*steps.length, idx=Math.max(0,Math.min(steps.length-1,Math.floor(t)));
+    // histéresis: no cambiar si estamos muy cerca del borde del paso actual
+    if(cur>=0 && idx!==cur){ const edge = idx>cur ? cur+1 : cur; if(Math.abs(t-edge)<.12) idx=cur; }
+    showStep(idx); }
+  addEventListener('scroll',()=>{ if(!tick){ tick=true; requestAnimationFrame(storyUpdate); } },{passive:true});
+  addEventListener('resize',storyUpdate); storyUpdate();
   // comparador
   const cols = ['Azul','Blanco','Negro','Marrón'];
   const optList = [['original','Original']].concat(D.materiales.map(m=>[m.id,m.n]));

@@ -327,3 +327,7 @@ li[data-open]{cursor:pointer}li[data-open]:hover{border-color:var(--ink)}
 .f-sp.done .f-pk.want{opacity:1;filter:none;border:0;box-shadow:none;z-index:2;transform:scale(1.32) translate(var(--tx,0),var(--ty,0));transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s}
 .f-pk:nth-child(odd){--tx:12%}.f-pk:nth-child(even){--tx:-12%}.f-pk:nth-child(-n+2){--ty:12%}.f-pk:nth-child(n+3){--ty:-12%}
 .f-pg{gap:4px}
+.f-sp{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility .7s}
+.f-step{transition:opacity .6s ease,transform .6s ease}
+.f-pk{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .7s ease,filter .7s ease}
+.f-sp.done .f-pk.want{transition:transform 1.1s cubic-bezier(.22,.8,.2,1),opacity .6s,filter .6s}
