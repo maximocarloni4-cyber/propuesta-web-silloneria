@@ -57,7 +57,7 @@
   D.stage = function (m, mat, col) {
     const k = D.mask(m), sh = k.replace('.mask.', '.shade.') + '?v=5';
     let lay = '', cls = '';
-    if (col) {
+    if (false) {
       cls = ' on';
       lay = `<i class="l-c" style="background:${col.c}"></i><i class="l-s" style="background-image:url('${sh}')"></i>`;
     }
@@ -133,7 +133,7 @@
     const st = { model: opts.model || D.models[0].id, mat: null, col: null, city: '', delivery: 'envio' };
     const m0 = D.byId(st.model); st.w = m0.w[2]; st.d = m0.d[2];
     root.innerHTML = `<div class="cfg">
-      <div class="cfg-view"><div data-stage></div><p class="cfg-cap" aria-live="polite" data-cap></p><p class="cfg-ref">Imagen de referencia, no está a escala: el ancho y el fondo que elegís se fabrican a pedido. El color se simula de forma aproximada y el material no cambia la imagen; la elección final la hacés con el taller.</p></div>
+      <div class="cfg-view"><div data-stage></div><p class="cfg-cap" aria-live="polite" data-cap></p><p class="cfg-ref">Imagen de referencia, no está a escala: el ancho y el fondo que elegís se fabrican a pedido. La imagen es solo de referencia: el material y el color que elegís se anotan en el pedido; la elección final la hacés con el taller.</p></div>
       <form class="cfg-form" onsubmit="return false">
         ${opts.fixedModel ? '' : '<fieldset><legend>Modelo</legend><div class="chips" data-models></div></fieldset>'}
         <div class="rng"><div class="row"><label for="cfg-w" class="lbl">Ancho</label><output data-wo></output></div><input id="cfg-w" type="range" step="5"><small><span data-wmin></span><span data-wmax></span></small></div>
@@ -159,7 +159,7 @@
       $('[data-dmin]').textContent = m.d[0] + ' cm'; $('[data-dmax]').textContent = m.d[1] + ' cm';
       w.setAttribute('aria-valuetext', st.w + ' centímetros'); d.setAttribute('aria-valuetext', st.d + ' centímetros');
       $('[data-wo]').textContent = st.w + ' cm'; $('[data-do]').textContent = st.d + ' cm';
-      const key = m.id + '|' + st.col;
+      const key = m.id;
       if (shownImg !== key) { $('[data-stage]').innerHTML = D.stage(m, null, D.colores.find((x) => x.n === st.col)); shownImg = key; }
       $('[data-cap]').innerHTML = `<b>${m.name}</b> · ${st.w} x ${st.d} cm`;
       $('[data-swn]').textContent = st.col || 'Original';
