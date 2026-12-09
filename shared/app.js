@@ -20,7 +20,7 @@
         desc: 'Con puff para estirar las piernas y armar tu rincón.', long: 'Sofá con puff a medida, para livings donde querés más lugar para descansar sin ocupar de más.' },
       { id: 'clasico', blend: 'multiply', name: 'Esquinero clásico', img: 'esquinero-clasico.jpg', w: [250, 400, 330], d: [90, 110, 95],
         desc: 'Esquinero capitoné, del tamaño de tu living.', long: 'Esquinero fabricado según el plano de tu living. Nos pasás las medidas de la pared y lo diseñamos para que entre justo.' },
-      { id: 'chaise', blend: 'color', name: 'Esquinero con chaise', img: 'esquinero-chaise.jpg', variants: { Azul: 'esquinero-chaise.jpg', Blanco: 'esquinero-chaise-blanco.jpg', Negro: 'esquinero-chaise-negro.jpg', 'Marrón': 'esquinero-chaise-marron.jpg' }, w: [250, 400, 320], d: [90, 110, 95],
+      { id: 'chaise', blend: 'color', name: 'Esquinero con chaise', img: 'esquinero-chaise.jpg', variants: { Azul: 'esquinero-chaise.jpg', Blanco: 'esquinero-chaise-blanco.jpg', Negro: 'esquinero-chaise-negro.jpg', 'Marrón': 'esquinero-chaise-marron.jpg' }, variantsCuero: { Azul: 'esquinero-chaise-cuero-azul.jpg', Blanco: 'esquinero-chaise-cuero-blanco.jpg', Negro: 'esquinero-chaise-cuero-negro.jpg', 'Marrón': 'esquinero-chaise-cuero-marron.jpg' }, w: [250, 400, 320], d: [90, 110, 95],
         desc: 'Con chaise larga, por ejemplo 2,00 x 3,50 m.', long: 'Esquinero con chaise a medida. Elegís el lado, el ancho y el fondo, y lo fabricamos para tu espacio.' },
     ],
     // Materiales de ejemplo (el taller define los reales). Cada uno se puede pedir en cualquier color.
@@ -54,8 +54,9 @@
 
   /* Escena: el sofá de frente. La imagen NO está a escala; el color se aproxima
      teñiendo solo la silueta del sofá (la luz y la sombra de la foto se conservan). */
-  D.stage = function (m, col) {
-    const f = m.variants && col && m.variants[col];
+  D.stage = function (m, col, mat) {
+    const set = mat === 'ecocuero' && m.variantsCuero ? m.variantsCuero : m.variants;
+    const f = set && col && set[col];
     const src = f ? BASE + 'assets/' + f : D.photo(m);
     return `<div class="stage"><div class="stage-sofa"><img src="${src}" alt="${m.name}${f ? ' en color ' + col.toLowerCase() : ''}, imagen de referencia"></div></div>`;
   };
@@ -156,8 +157,8 @@
       w.setAttribute('aria-valuetext', st.w + ' centímetros'); d.setAttribute('aria-valuetext', st.d + ' centímetros');
       $('[data-wo]').textContent = st.w + ' cm'; $('[data-do]').textContent = st.d + ' cm';
       if (m.variants && !m.variants[st.col]) st.col = 'Azul';
-      const key = m.id + '|' + st.col;
-      if (shownImg !== key) { $('[data-stage]').innerHTML = D.stage(m, st.col); shownImg = key; }
+      const key = m.id + '|' + st.col + '|' + st.mat;
+      if (shownImg !== key) { $('[data-stage]').innerHTML = D.stage(m, st.col, st.mat); shownImg = key; }
       $('[data-cap]').innerHTML = `<b>${m.name}</b> · ${st.w} x ${st.d} cm`;
       const swk = m.id;
       if ($('[data-sw]').dataset.for !== swk) { $('[data-sw]').dataset.for = swk; $('[data-sw]').innerHTML = (m.variants ? [] : [{ n: '', c: '' }]).concat(D.colores.filter((c) => !m.variants || m.variants[c.n])).map((c) => `<button type="button" data-t="${c.n}" class="${c.c ? '' : 'sw-orig'}" style="${c.c ? 'background:' + c.c : ''}" aria-label="${c.n || 'Original'}" title="${c.n || 'Original'}" aria-pressed="false"></button>`).join(''); }
