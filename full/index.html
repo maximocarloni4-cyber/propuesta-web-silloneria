@@ -4,72 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deco Sillones · Sofás a medida en Zavalla</title>
-<meta name="description" content="Fabricamos sofás, esquineros y sillones a medida en Zavalla, Santa Fe. Envíos a todo el país.">
+<meta name="description" content="Fabricamos sofás y esquineros a medida en Zavalla, Santa Fe. Elegí material y color, y pedí tu presupuesto por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="../shared/full.css">
 </head>
 <body>
 <div id="hdr"></div>
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
+  <section class="f-hero">
+    <div class="wrap">
       <div>
-        <h1 class="display">Sofás hechos en Zavalla, a la medida de tu living.</h1>
-        <p class="lead">Fabricamos sofás, esquineros y sillones en nuestro taller. Elegí un modelo, ajustá las medidas y pedí el presupuesto por WhatsApp.</p>
+        <span class="f-eyebrow">Zavalla · Santa Fe</span>
+        <h1 class="f-title" id="ttl" aria-label="Tu sofá, hecho a tu medida."></h1>
+        <p class="lead">Fabricamos cada sofá en nuestro taller. Elegí el material, el color y la medida, y pedí el presupuesto por WhatsApp.</p>
         <div class="hero-actions">
-          <a class="btn btn-ghost" href="catalogo.html" style="background:var(--ink);color:var(--paper)">Ver el catálogo</a>
           <a class="btn btn-wa" id="heroWa" target="_blank" rel="noopener"></a>
+          <a class="btn btn-ghost" href="modelo.html">Armá el tuyo</a>
         </div>
       </div>
-      <figure class="hero-fig sofa-fig" id="heroFig" style="margin:0"></figure>
+      <div class="f-stage" id="stage">
+        <div class="f-card" id="heroCard"><img alt="Esquinero con chaise" class="off"><img alt="Esquinero con chaise"></div>
+        <div class="f-tag"><i id="tagDot"></i><b id="tagTxt"></b></div>
+        <div class="f-prog" id="prog"></div>
+      </div>
     </div>
+    <span class="f-scroll" aria-hidden="true"></span>
   </section>
 
-  <div class="strip"><div class="wrap"><ul>
-    <li><b>Envíos a todo el país</b><span>Desde Zavalla hasta tu casa.</span></li>
-    <li><b>Entrega inmediata</b><span>Con stock en Casilda y alrededores.</span></li>
-    <li><b>Cuotas sin interés</b><span>Consultá las vigentes.</span></li>
-  </ul></div></div>
+  <div class="f-marquee" aria-hidden="true"><div id="marq"></div></div>
 
-  <section class="sec"><div class="wrap">
-    <div class="sec-head"><h2>Los más pedidos</h2><a class="btn btn-ghost" href="catalogo.html">Ver todos</a></div>
-    <div class="models" id="models"></div>
+  <section class="sec"><div class="wrap f-stats">
+    <div class="rv"><b data-count="6">0</b><span>materiales para elegir</span></div>
+    <div class="rv" style="--d:.12s"><b data-count="4">0</b><span>colores en cada uno</span></div>
+    <div class="rv" style="--d:.24s"><b data-count="28">0</b><span>combinaciones para ver antes de pedir</span></div>
   </div></section>
 
-  <section class="sec" style="padding-top:0"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)" id="made">
-    <h2>Un sofá tuyo, no uno de catálogo.</h2>
-    <div>
-      <p class="lead">Cada pedido se fabrica con el ancho y el fondo de tu espacio. Si tu living es chico, lo hacemos compacto. Si es grande, un esquinero que lo aproveche.</p>
-      <p style="margin-top:16px" class="muted">Pasanos las medidas y te decimos cómo queda.</p>
-      <a class="btn btn-ghost" style="margin-top:22px" href="modelo.html?m=chaise">Probar el armador</a>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv"><h2>Mirá cómo queda<br>en cada material.</h2><a class="btn btn-ghost" href="catalogo.html">Ver todo el catálogo</a></div>
+    <div class="f-mats">
+      <ul class="f-mlist rv l" id="mlist"></ul>
+      <div class="f-mview rv r">
+        <div class="f-card" id="mCard"><img alt="" class="off"><img alt=""></div>
+        <div class="f-info"><p id="mDesc"></p><div class="f-dots" id="mDots"></div></div>
+      </div>
     </div>
   </div></section>
 
-  <section class="sec" style="padding-top:0" id="showroom"><div class="wrap">
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv"><h2>Del taller<br>a tu living.</h2></div>
+    <ol class="f-time" data-prog>
+      <li class="rv"><h3>Elegís</h3><p>Material, color y medidas, desde la web.</p></li>
+      <li class="rv" style="--d:.1s"><h3>Nos escribís</h3><p>El pedido llega a WhatsApp ya redactado.</p></li>
+      <li class="rv" style="--d:.2s"><h3>Lo fabricamos</h3><p>En el taller de Zavalla, a tu medida.</p></li>
+      <li class="rv" style="--d:.3s"><h3>Lo recibís</h3><p>Envío a todo el país o retiro en el showroom.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap f-medir">
+    <div class="rv l"><h2>¿No sabés qué medida pedir?</h2>
+      <p class="lead" style="margin:16px 0 24px">Te mostramos cómo medir tu living en tres pasos. Con eso ya podemos presupuestar.</p>
+      <a class="btn btn-ghost" href="medir.html">Cómo medir mi espacio</a></div>
+    <svg class="f-plan rv r" id="plan" viewBox="0 0 520 300" role="img" aria-label="Plano de un living con cotas de ancho y fondo">
+      <rect class="sf" x="90" y="90" width="260" height="70" rx="10"/><rect class="sf" x="300" y="150" width="50" height="70" rx="8"/>
+      <path class="ln" style="--len:1400" d="M40 40H480V260H40Z"/>
+      <path class="ct" style="--dl:1.4s" d="M40 20H480M40 12V28M480 12V28"/><text x="260" y="14" text-anchor="middle" style="--dl:2.2s">ancho</text>
+      <path class="ct" style="--dl:1.8s" d="M500 40V260M492 40H508M492 260H508"/><text x="500" y="156" text-anchor="middle" transform="rotate(90 500 156)" dy="-14" style="--dl:2.6s">fondo</text>
+    </svg>
+  </div></section>
+
+  <section class="sec" style="padding-top:0" id="showroom"><div class="wrap rv">
     <div class="showroom">
       <div class="brick"><div class="sign">Deco Sillones</div></div>
       <div class="info">
         <h2>Pasá a probarlos</h2>
         <address>Sarmiento 2999<br>Zavalla, Santa Fe</address>
-        <p>Sentate en los sofás antes de decidir. Para saber los horarios, escribinos.</p>
+        <div id="hrs"></div>
         <div class="acts"><a class="btn btn-ghost" href="https://maps.app.goo.gl/nrvn7W4eiM5Wa86t8" target="_blank" rel="noopener">Cómo llegar</a></div>
       </div>
     </div>
   </div></section>
+
+  <section class="f-cta"><div class="wrap">
+    <h2 class="rv">Tu sofá, <em>a tu medida.</em></h2>
+    <a class="btn btn-wa rv z" id="ctaWa" style="--d:.15s" target="_blank" rel="noopener"></a>
+  </div></section>
 </main>
 <div id="ftr"></div>
 <script src="../shared/app.js"></script>
+<script src="../shared/full.js"></script>
 <script>
-  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['A medida','modelo.html?m=chaise'],['Showroom','#showroom']],'Inicio');
-  const el = document.getElementById('models');
-  DECO.renderModels(el,'page');
-  el.querySelectorAll('.model').forEach((n,i)=>{ if(i>2) n.remove(); n.classList.remove('wide'); });
-  const hf = document.getElementById('heroFig'); hf.innerHTML = DECO.heroFig('chaise','Esquinero con chaise, fabricado a medida.');
-  const h = document.getElementById('heroWa');
-  h.href = DECO.waLink('Hola Deco Sillones! Quiero pedir presupuesto por un sofá a medida.');
-  h.innerHTML = DECO.waIcon + 'Escribinos';
-  if (innerWidth < 800) document.getElementById('made').style.gridTemplateColumns = '1fr';
+  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['Armador','modelo.html'],['Cómo medir','medir.html']],'Inicio',{full:true});
+  FULL.init();
+  const D = DECO, hex = Object.fromEntries(D.colores.map(c=>[c.n,c.c]));
+  const wa = D.waLink('Hola Deco Sillones! Quiero pedir presupuesto por un sofá a medida.');
+  ['heroWa','ctaWa'].forEach(id=>{const a=document.getElementById(id); a.href=wa; a.innerHTML=D.waIcon+'Pedir presupuesto';});
+  document.getElementById('hrs').innerHTML = D.hoursHTML;
+
+  // título palabra por palabra
+  const words = ['Tu','sofá,','hecho','a','tu','<em>medida.</em>'];
+  document.getElementById('ttl').innerHTML = words.map((w,i)=>`<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span> `).join('');
+
+  // cinta
+  const names = D.materiales.map(m=>m.n).concat(['A medida','Envíos a todo el país','Hecho en Zavalla']);
+  const row = names.map(n=>`<span>${n}</span>`).join('');
+  document.getElementById('marq').innerHTML = row + row;
+
+  // hero: recorre combinaciones solo
+  const seq = [['ecocuero','Marrón'],['boucle','Blanco'],['pana','Negro'],['chenille','Azul'],['lino','Blanco'],['terciopelo','Negro'],['ecocuero','Azul'],['boucle','Marrón']];
+  FULL.preload(seq.map(s=>D.foto(s[0],s[1])));
+  const card = document.getElementById('heroCard'), dot = document.getElementById('tagDot'), txt = document.getElementById('tagTxt'), prog = document.getElementById('prog');
+  prog.innerHTML = seq.map(()=>'<span></span>').join('');
+  const nm = Object.fromEntries(D.materiales.map(m=>[m.id,m.n]));
+  let k = -1;
+  function step(){
+    k = (k+1)%seq.length; const [m,c] = seq[k];
+    FULL.swap(card, D.foto(m,c));
+    txt.classList.add('sw');
+    setTimeout(()=>{ txt.textContent = nm[m]+' · '+c; dot.style.background = hex[c]; txt.classList.remove('sw'); }, 350);
+    [...prog.children].forEach((s,i)=>{ s.classList.remove('on'); if(i===k){ void s.offsetWidth; s.classList.add('on'); }});
+  }
+  step(); setInterval(step, 2800);
+  // el sofá sigue levemente al mouse
+  const stage = document.getElementById('stage');
+  if (matchMedia('(pointer:fine)').matches) addEventListener('mousemove', e=>{
+    const x=(e.clientX/innerWidth-.5), y=(e.clientY/innerHeight-.5);
+    card.querySelectorAll('img').forEach(i=>i.style.transform=`translate(${x*-18}px,${y*-12}px) scale(1.02)`);
+  });
+
+  // materiales
+  const list = document.getElementById('mlist'), dots = document.getElementById('mDots'), desc = document.getElementById('mDesc'), mcard = document.getElementById('mCard');
+  let cm = D.materiales[2].id, cc = 'Azul';
+  list.innerHTML = D.materiales.map((m,i)=>`<li><button type="button" data-id="${m.id}"><small>0${i+1}</small>${m.n}</button></li>`).join('');
+  dots.innerHTML = ['Azul','Blanco','Negro','Marrón'].map(c=>`<button type="button" data-c="${c}" style="background:${hex[c]}" aria-label="${c}" title="${c}"></button>`).join('');
+  function show(){
+    FULL.swap(mcard, D.foto(cm,cc));
+    list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===cm));
+    dots.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.c===cc));
+    desc.style.opacity=0; setTimeout(()=>{ desc.textContent = D.materiales.find(m=>m.id===cm).desc; desc.style.opacity=1; },180);
+  }
+  list.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){cm=b.dataset.id; show();}});
+  list.addEventListener('mouseover',e=>{const b=e.target.closest('button'); if(b&&b.dataset.id!==cm){cm=b.dataset.id; show();}});
+  dots.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){cc=b.dataset.c; show();}});
+  show();
 </script>
 </body>
 </html>

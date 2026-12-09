@@ -4,25 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Catálogo · Deco Sillones</title>
-<meta name="description" content="Sofás, sofás cama, esquineros y sillones relax a medida. Deco Sillones, Zavalla.">
+<meta name="description" content="Un mismo esquinero con chaise en seis materiales y cuatro colores. Elegí el que más te guste.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="../shared/full.css">
 </head>
 <body>
 <div id="hdr"></div>
 <main>
-  <section class="sec" style="padding-bottom:0"><div class="wrap">
-    <h1 class="display" style="font-size:clamp(2.4rem,5vw,4.2rem)">Catálogo</h1>
-    <p class="lead" style="margin-top:14px">Todos se fabrican a medida. Entrá a un modelo para armarlo.</p>
+  <section class="f-page"><div class="wrap">
+    <h1 class="rv">Catálogo</h1>
+    <p class="rv" style="--d:.1s">Un esquinero con chaise, hecho a tu medida, en seis materiales. Elegí un color y mirá cómo queda en cada uno.</p>
+    <div class="f-filter rv" style="--d:.2s" id="flt"></div>
   </div></section>
-  <section class="sec"><div class="wrap"><div class="models" id="models"></div></div></section>
+  <section class="sec" style="padding-top:24px"><div class="wrap"><div class="f-grid" id="grid"></div></div></section>
 </main>
 <div id="ftr"></div>
 <script src="../shared/app.js"></script>
+<script src="../shared/full.js"></script>
 <script>
-  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['A medida','modelo.html?m=chaise'],['Showroom','index.html#showroom']],'Catálogo');
-  DECO.renderModels(document.getElementById('models'),'page');
+  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['Armador','modelo.html'],['Cómo medir','medir.html']],'Catálogo',{full:true});
+  FULL.init();
+  const D = DECO, hex = Object.fromEntries(D.colores.map(c=>[c.n,c.c]));
+  const cols = ['Azul','Blanco','Negro','Marrón']; let cc = 'Azul';
+  FULL.preload(D.materiales.flatMap(m=>cols.map(c=>D.foto(m.id,c))));
+  flt.innerHTML = cols.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cc}">${c}</button>`).join('');
+  grid.innerHTML = D.materiales.map((m,i)=>`<article class="f-item rv" style="--d:${(i%3)*.1}s" data-id="${m.id}">
+    <div class="f-card"><img src="${D.foto(m.id,cc)}" alt="Esquinero en ${m.n}" loading="lazy"><img class="off" alt=""></div>
+    <h3><a href="modelo.html?mat=${m.id}&col=Azul">${m.n}</a></h3><p>${m.desc}</p>
+    <div class="acts"><a class="btn btn-ghost" href="modelo.html?mat=${m.id}" data-go>Verlo y armarlo</a>
+    <a class="btn btn-wa" target="_blank" rel="noopener" data-wa>${D.waIcon}Consultar</a></div></article>`).join('');
+  function paint(){
+    grid.querySelectorAll('.f-item').forEach((el,i)=>{
+      const id = el.dataset.id, imgs = el.querySelectorAll('img'), url = D.foto(id,cc);
+      setTimeout(()=>FULL.swap(el.querySelector('.f-card'), url), i*90);
+      el.querySelector('[data-go]').href = 'modelo.html?mat='+id+'&col='+encodeURIComponent(cc);
+      el.querySelector('[data-wa]').href = D.waLink('Hola Deco Sillones! Quiero consultar por un sofá a medida en '+D.materiales.find(m=>m.id===id).n+', color '+cc.toLowerCase()+'.');
+    });
+  }
+  flt.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; cc=b.dataset.c; flt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); paint();});
+  paint();
+  FULL.watch();
 </script>
 </body>
 </html>

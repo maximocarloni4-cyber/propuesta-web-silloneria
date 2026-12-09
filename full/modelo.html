@@ -3,35 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Modelo · Deco Sillones</title>
+<title>Armador · Deco Sillones</title>
+<meta name="description" content="Armá tu esquinero con chaise: elegí material, color y medidas, y pedí el presupuesto por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="../shared/full.css">
 </head>
 <body>
 <div id="hdr"></div>
 <main>
-  <section class="sec" style="padding-bottom:clamp(24px,4vw,48px)"><div class="wrap">
-    <p class="crumbs"><a href="catalogo.html">Catálogo</a> / <span id="crumb"></span></p>
-    <h1 class="display" id="title" style="font-size:clamp(2.4rem,5vw,4.2rem)"></h1>
-    <p class="lead" id="long" style="margin-top:14px"></p>
-    <dl class="spec" id="spec"></dl>
+  <section class="f-page" style="padding-bottom:10px"><div class="wrap">
+    <p class="f-crumb rv"><a href="catalogo.html">Catálogo</a> / Esquinero con chaise</p>
+    <h1 class="rv" style="--d:.08s">Esquinero con chaise</h1>
+  </div></section>
+  <section class="sec" style="padding-top:20px"><div class="wrap f-ficha">
+    <div class="rv l">
+      <div class="f-card" id="vCard"><img alt="" class="off"><img alt=""></div>
+      <div class="f-thumbs" id="thumbs"></div>
+    </div>
+    <div class="rv r"><p class="lead" id="long"></p><dl class="spec" id="spec"></dl>
+      <a class="btn btn-wa" id="wa" target="_blank" rel="noopener"></a></div>
   </div></section>
   <section class="sec" style="padding-top:0"><div class="wrap" id="cfgRoot"></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv"><h2>Las 28 combinaciones</h2><p>Tocá una para verla grande.</p></div>
+    <div class="f-gal" id="gal"></div>
+  </div></section>
 </main>
 <div id="ftr"></div>
 <script src="../shared/app.js"></script>
+<script src="../shared/full.js"></script>
 <script>
-  const id = new URLSearchParams(location.search).get('m') || 'chaise';
-  const m = DECO.byId(id);
-  document.title = m.name + ' · Deco Sillones';
-  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['A medida','modelo.html?m=chaise'],['Showroom','index.html#showroom']], id==='chaise'?'A medida':'Catálogo');
-  document.getElementById('crumb').textContent = m.name;
-  document.getElementById('title').textContent = m.name;
+  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['Armador','modelo.html'],['Cómo medir','medir.html']],'Armador',{full:true});
+  FULL.init();
+  const D = DECO, hex = Object.fromEntries(D.colores.map(c=>[c.n,c.c]));
+  const m = D.byId('chaise'), q = new URLSearchParams(location.search);
+  let mat = q.get('mat') || null, col = q.get('col') || 'Azul';
+  if (mat && !D.materiales.find(x=>x.id===mat)) mat = null;
+  if (!['Azul','Blanco','Negro','Marrón'].includes(col)) col = 'Azul';
   document.getElementById('long').textContent = m.long;
-  document.getElementById('spec').innerHTML =
-    `<dt>Ancho</dt><dd>de ${m.w[0]} a ${m.w[1]} cm</dd><dt>Fondo</dt><dd>de ${m.d[0]} a ${m.d[1]} cm</dd><dt>Fabricación</dt><dd>A medida, en Zavalla</dd><dt>Entrega</dt><dd>Envío a todo el país o retiro en showroom</dd>`;
-  DECO.mountConfigurator(document.getElementById('cfgRoot'),{model:id,fixedModel:true});
+  document.getElementById('spec').innerHTML = `<dt>Ancho</dt><dd>de ${m.w[0]} a ${m.w[1]} cm</dd><dt>Fondo</dt><dd>de ${m.d[0]} a ${m.d[1]} cm</dd><dt>Fabricación</dt><dd>A medida, en Zavalla</dd><dt>Entrega</dt><dd>Envío a todo el país o retiro en showroom</dd>`;
+  const wa = document.getElementById('wa'); wa.innerHTML = D.waIcon+'Consultar este modelo';
+  const cfg = DECO.mountConfigurator(document.getElementById('cfgRoot'),{model:'chaise',fixedModel:true});
+  const vc = document.getElementById('vCard'), th = document.getElementById('thumbs');
+  const name = ()=>(mat?D.materiales.find(x=>x.id===mat).n:'Original')+' · '+col;
+  function sync(push){
+    FULL.swap(vc, D.foto(mat,col));
+    th.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.c===col));
+    wa.href = D.waLink('Hola Deco Sillones! Quiero consultar por el esquinero con chaise ('+name()+').');
+    if (push) cfg.setSel(mat, col);
+  }
+  th.innerHTML = ['Azul','Blanco','Negro','Marrón'].map(c=>`<button type="button" data-c="${c}" aria-label="${c}" title="${c}"><img src="${D.foto(mat,c)}" alt="${c}"></button>`).join('');
+  th.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){col=b.dataset.c; th.querySelectorAll('img').forEach((i,k)=>i.src=D.foto(mat,['Azul','Blanco','Negro','Marrón'][k])); sync(true);}});
+  sync(true);
+  // galería
+  const zoom = FULL.lightbox();
+  const combos = [['Original',null]].concat(D.materiales.map(x=>[x.n,x.id]));
+  document.getElementById('gal').innerHTML = combos.flatMap(([n,id])=>['Azul','Blanco','Negro','Marrón'].map(c=>`<button type="button" class="rv z" data-u="${D.foto(id,c)}" data-l="${n} · ${c}"><img src="${D.foto(id,c)}" alt="${n} ${c}" loading="lazy"></button>`)).join('');
+  document.getElementById('gal').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) zoom(b.dataset.u,b.dataset.l);});
+  document.querySelectorAll('#gal .rv').forEach(el=>{});
+  FULL.watch();
 </script>
 </body>
 </html>

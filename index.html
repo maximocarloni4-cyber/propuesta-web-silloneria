@@ -16,6 +16,8 @@
   .opt p{font-size:.98rem;color:var(--graphite)}
   .opt .tag{font-size:.9rem;color:var(--muted);margin-top:6px}
   @media(max-width:700px){.opt{grid-template-columns:auto 1fr}.opt .btn{grid-column:1/-1;justify-content:center}}
+  .inc{list-style:none;padding:0;margin:10px 0 4px;display:flex;flex-direction:column;gap:4px;font-size:.95rem;color:var(--graphite)}
+  .inc li::before{content:'+ ';color:var(--brick);font-weight:700}
 </style>
 </head>
 <body>
@@ -23,9 +25,9 @@
   <h1 class="display" style="font-size:clamp(2.4rem,5vw,4rem)">Tres propuestas de web para Deco Sillones: simple, media y full</h1>
   <p class="lead" style="margin:16px 0 36px">Comparten el mismo diseño. Cambia cuánto trabajo piden y cuánto ayudan a vender.</p>
   <div>
-    <div class="opt"><span class="l" aria-hidden="true">1</span><div><h2>Simple</h2><p>Una página con el modelo y un botón de WhatsApp. La más rápida de poner en línea.</p><p class="tag">Ideal si quieren estar en línea ya.</p></div><a class="btn btn-ghost" href="simple/index.html">Ver propuesta</a></div>
-    <div class="opt"><span class="l" aria-hidden="true">2</span><div><h2>Media</h2><p>Una página con armador de sofá: el cliente elige medidas, material y color, y el pedido llega a WhatsApp ya escrito.</p><p class="tag">Ideal para vender la fabricación a medida.</p></div><a class="btn btn-ghost" href="media/index.html">Ver propuesta</a></div>
-    <div class="opt"><span class="l" aria-hidden="true">3</span><div><h2>Full</h2><p>Inicio, catálogo y una ficha por modelo con su armador. La más completa, y mejor para aparecer en Google.</p><p class="tag">Ideal si quieren crecer el catálogo.</p></div><a class="btn btn-ghost" href="full/index.html">Ver propuesta</a></div>
+    <div class="opt"><span class="l" aria-hidden="true">1</span><div><h2>Simple</h2><p>Una sola pantalla, como una tarjeta digital.</p><ul class="inc"><li>Foto del sofá, texto y botón de WhatsApp</li><li>Dirección y cómo llegar</li><li>Sin menú, sin animaciones</li></ul><p class="tag">Se pone en línea en un día.</p></div><a class="btn btn-ghost" href="simple/index.html">Ver propuesta</a></div>
+    <div class="opt"><span class="l" aria-hidden="true">2</span><div><h2>Media</h2><p>Una página completa que ayuda a decidir la compra.</p><ul class="inc"><li>Armador: medidas, material y color, con el pedido ya escrito</li><li>6 materiales con fotos en 4 colores</li><li>Cómo se pide y preguntas frecuentes</li><li>Menú y botón flotante de WhatsApp</li></ul><p class="tag">Pensada para vender la fabricación a medida.</p></div><a class="btn btn-ghost" href="media/index.html">Ver propuesta</a></div>
+    <div class="opt"><span class="l" aria-hidden="true">3</span><div><h2>Full</h2><p>Un sitio de 4 páginas, con diseño propio y animaciones.</p><ul class="inc"><li>Portada animada: el sofá cambia solo de material y color</li><li>Materiales interactivos, números y línea de tiempo que se animan al bajar</li><li>Catálogo con filtro por color y 28 fotos con zoom</li><li>Armador con ficha del modelo, y guía animada para medir el living</li><li>Transiciones entre páginas y diseño oscuro</li></ul><p class="tag">Para destacarse y crecer el catálogo.</p></div><a class="btn btn-ghost" href="full/index.html">Ver propuesta</a></div>
   </div>
   <p class="note" style="margin-top:32px">Pendiente: el número de WhatsApp real y confirmar con el dueño los rangos de medidas y colores de referencia del armador.</p>
 </div></main>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo medir tu espacio · Deco Sillones</title>
+<meta name="description" content="Tres pasos para medir tu living y pedir tu sofá a medida.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="../shared/full.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+  <section class="f-page"><div class="wrap">
+    <h1 class="rv">Cómo medir<br>tu espacio.</h1>
+    <p class="rv" style="--d:.1s">Con papel, una cinta métrica y cinco minutos alcanza.</p>
+  </div></section>
+  <section class="sec" style="padding-top:20px"><div class="wrap f-medir">
+    <svg class="f-plan" id="plan" viewBox="0 0 520 300" role="img" aria-label="Plano de un living con cotas de ancho y fondo">
+      <rect class="sf" x="90" y="90" width="260" height="70" rx="10"/><rect class="sf" x="300" y="150" width="50" height="70" rx="8"/>
+      <path class="ln" style="--len:1400" d="M40 40H480V260H40Z"/>
+      <path class="ct" style="--dl:1.4s" d="M40 20H480M40 12V28M480 12V28"/><text x="260" y="14" text-anchor="middle" style="--dl:2.2s">ancho</text>
+      <path class="ct" style="--dl:1.8s" d="M500 40V260M492 40H508M492 260H508"/><text x="500" y="156" text-anchor="middle" transform="rotate(90 500 156)" dy="-14" style="--dl:2.6s">fondo</text>
+    </svg>
+    <div>
+      <ul class="f-check">
+        <li class="rv"><span><b>Medí el ancho de la pared</b> donde va el sofá, de punta a punta.</span></li>
+        <li class="rv" style="--d:.12s"><span><b>Medí el fondo</b> que querés ocupar, sin tapar el paso.</span></li>
+        <li class="rv" style="--d:.24s"><span><b>Fijate puertas, ventanas y escaleras</b> por donde tiene que entrar el sofá.</span></li>
+      </ul>
+      <p class="muted rv" style="--d:.36s">Si tenés dudas, mandanos una foto del lugar y lo vemos juntos.</p>
+      <a class="btn btn-wa rv" id="wa" style="margin-top:22px;--d:.4s" target="_blank" rel="noopener"></a>
+    </div>
+  </div></section>
+</main>
+<div id="ftr"></div>
+<script src="../shared/app.js"></script>
+<script src="../shared/full.js"></script>
+<script>
+  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['Armador','modelo.html'],['Cómo medir','medir.html']],'Cómo medir',{full:true});
+  FULL.init();
+  const D = DECO, hex = Object.fromEntries(D.colores.map(c=>[c.n,c.c]));
+  const wa = document.getElementById('wa'); wa.href = D.waLink('Hola Deco Sillones! Quiero pedir un sofá a medida. Mis medidas son: ancho __ cm y fondo __ cm.'); wa.innerHTML = D.waIcon+'Mandanos tus medidas';
+</script>
+</body>
+</html>

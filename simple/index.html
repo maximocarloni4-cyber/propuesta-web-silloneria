@@ -8,66 +8,53 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/styles.css">
+<style>
+  /* SIMPLE: una sola pantalla, sin menú, sin animaciones. Una tarjeta digital con botón de WhatsApp. */
+  body.simple{background:#fff}
+  .simple .hdr{position:static;background:#fff;border-bottom:0}
+  .simple .hdr .btn{display:none}
+  .s-main{width:min(1000px,100% - 40px);margin:0 auto;padding:clamp(24px,5vw,56px) 0 40px;text-align:center}
+  .s-main h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5.4vw,3.8rem);line-height:1.05;margin:0 auto 14px;max-width:18ch}
+  .s-main .lead{margin:0 auto 26px;text-align:center}
+  .s-photo{margin:clamp(20px,4vw,36px) auto;max-width:760px}
+  .s-photo img{width:100%;height:auto}
+  .s-photo small{display:block;color:var(--muted);font-size:.88rem;margin-top:6px}
+  .s-facts{list-style:none;padding:0;margin:30px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;color:var(--graphite);font-size:1rem}
+  .s-facts li::before{content:"·";margin-right:10px;color:var(--brick)}
+  .s-facts li:first-child::before{content:none}
+  .s-where{border-top:1px solid var(--line);margin-top:44px;padding-top:28px;color:var(--graphite)}
+  .s-where address{font-style:normal;font-size:1.1rem;color:var(--ink)}
+  .s-where p{margin:6px auto 0}
+  .s-where a{color:var(--brick);font-weight:600}
+  .simple .ftr{padding:20px 0 32px;text-align:center;border-top:0}
+  .simple .ftr .wrap{display:block}.simple .ftr ul{display:none}.simple .ftr p{margin:6px auto 0}
+</style>
 </head>
 <body>
 <div id="hdr"></div>
-<main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1 class="display">Sofás hechos en Zavalla, a la medida de tu living.</h1>
-        <p class="lead">Fabricamos cada sofá en nuestro taller y lo enviamos a todo el país. Contanos qué necesitás y te pasamos el presupuesto por WhatsApp.</p>
-        <div class="hero-actions">
-          <a class="btn btn-wa" id="heroWa" target="_blank" rel="noopener"></a>
-          <a class="btn btn-ghost" href="#modelos">Ver el modelo</a>
-        </div>
-      </div>
-      <figure class="hero-fig sofa-fig" id="heroFig" style="margin:0"></figure>
-    </div>
-  </section>
-
-  <div class="strip"><div class="wrap"><ul>
-    <li><b>Envíos a todo el país</b><span>Desde Zavalla hasta tu casa.</span></li>
-    <li><b>Entrega inmediata</b><span>Con stock en Casilda y alrededores.</span></li>
-    <li><b>Cuotas sin interés</b><span>Consultá las vigentes.</span></li>
-  </ul></div></div>
-
-  <section class="sec" id="modelos"><div class="wrap">
-    <div class="sec-head"><h2>Elegí un modelo y pedí tu medida</h2><p>Todos se fabrican al ancho y fondo que necesitás.</p></div>
-    <div class="models" id="models"></div>
-  </div></section>
-
-  <section class="sec" style="padding-top:0" id="como"><div class="wrap">
-    <div class="sec-head"><h2>Cómo pedís tu sofá</h2></div>
-    <ol class="steps">
-      <li><h3>Escribinos por WhatsApp</h3><p>Elegís un modelo, nos pasás las medidas de tu espacio y una foto si querés.</p></li>
-      <li><h3>Recibís el presupuesto</h3><p>Te respondemos con precio, tela y plazo de fabricación.</p></li>
-      <li><h3>Lo fabricamos y te lo llevamos</h3><p>Lo hacemos en el taller y lo enviamos, o lo retirás en el showroom.</p></li>
-    </ol>
-  </div></section>
-
-  <section class="sec" style="padding-top:0" id="showroom"><div class="wrap">
-    <div class="showroom">
-      <div class="brick"><div class="sign">Deco Sillones</div></div>
-      <div class="info">
-        <h2>Pasá a probarlos</h2>
-        <address>Sarmiento 2999<br>Zavalla, Santa Fe</address>
-        <p>Sentate en los sofás antes de decidir. Para saber los horarios, escribinos.</p>
-        <div class="acts"><a class="btn btn-ghost" href="https://maps.app.goo.gl/nrvn7W4eiM5Wa86t8" target="_blank" rel="noopener">Cómo llegar</a></div>
-      </div>
-    </div>
-  </div></section>
+<main class="s-main">
+  <h1>Sofás hechos en Zavalla, a la medida de tu living.</h1>
+  <p class="lead">Fabricamos cada sofá en nuestro taller y lo enviamos a todo el país. Escribinos y te pasamos el presupuesto.</p>
+  <a class="btn btn-wa" id="heroWa" target="_blank" rel="noopener"></a>
+  <figure class="s-photo" id="photo"></figure>
+  <ul class="s-facts">
+    <li>Hecho a medida</li>
+    <li>Envíos a todo el país</li>
+    <li>Entrega inmediata con stock en Casilda y alrededores</li>
+  </ul>
+  <div class="s-where">
+    <address>Sarmiento 2999, Zavalla, Santa Fe</address>
+    <p>Pasá a probarlos al showroom. <a href="https://maps.app.goo.gl/nrvn7W4eiM5Wa86t8" target="_blank" rel="noopener">Cómo llegar</a></p>
+  </div>
 </main>
 <div id="ftr"></div>
 <script src="../shared/app.js"></script>
 <script>
-  DECO.chrome([['Modelos','#modelos'],['Cómo se pide','#como'],['Showroom','#showroom']]);
-  DECO.renderModels(document.getElementById('models'),'wa');
-  const m = DECO.byId('paris');
-  const hf = document.getElementById('heroFig'); hf.innerHTML = DECO.heroFig('chaise','Esquinero a medida. Cada sofá se fabrica al ancho que pedís.');
+  DECO.chrome([['Inicio','index.html']], null, {simple:true});
+  document.getElementById('photo').innerHTML = '<img src="' + DECO.foto(null,'Azul') + '" alt="Esquinero con chaise a medida"><small>Esquinero con chaise, fabricado a medida.</small>';
   const h = document.getElementById('heroWa');
   h.href = DECO.waLink('Hola Deco Sillones! Quiero pedir presupuesto por un sofá a medida.');
-  h.innerHTML = DECO.waIcon + 'Pedir presupuesto';
+  h.innerHTML = DECO.waIcon + 'Pedir presupuesto por WhatsApp';
 </script>
 </body>
 </html>

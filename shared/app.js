@@ -17,12 +17,12 @@
     ],
     // Materiales de ejemplo (el taller define los reales). Cada uno se puede pedir en cualquier color.
     materiales: [
-      { id: 'lino', n: 'Lino', tex: 'lino', size: 110, mode: 'soft-light', op: 1, k: 'Tejido plano, aspecto natural' },
-      { id: 'pana', n: 'Pana', tex: 'pana', size: 90, mode: 'soft-light', op: 1, k: 'Acanalada, suave' },
-      { id: 'chenille', n: 'Chenille', tex: 'chenille', size: 90, mode: 'soft-light', op: 1, k: 'Felpa corta, tipo rascador' },
-      { id: 'boucle', n: 'Bouclé', tex: 'boucle', size: 120, mode: 'soft-light', op: 1, k: 'Rulos, muy texturada' },
-      { id: 'terciopelo', n: 'Terciopelo', tex: 'terciopelo', size: 160, mode: 'soft-light', op: .8, k: 'Pelo fino y brillo suave' },
-      { id: 'ecocuero', n: 'Ecocuero', tex: 'ecocuero', size: 128, mode: 'soft-light', op: .9, k: 'Grano de cuero, liso al tacto' },
+      { id: 'lino', desc: 'Fresco y de aspecto natural. Liso, con un tejido fino y prolijo.', n: 'Lino', tex: 'lino', size: 110, mode: 'soft-light', op: 1, k: 'Tejido plano, aspecto natural' },
+      { id: 'pana', desc: 'Acanalada y suave al tacto. Un clásico que abriga.', n: 'Pana', tex: 'pana', size: 90, mode: 'soft-light', op: 1, k: 'Acanalada, suave' },
+      { id: 'chenille', desc: 'Felpa corta y densa, muy resistente. La que se usa en los rascadores de gatos.', n: 'Chenille', tex: 'chenille', size: 90, mode: 'soft-light', op: 1, k: 'Felpa corta, tipo rascador' },
+      { id: 'boucle', desc: 'Rulos gruesos y mucha textura. Un look cálido y moderno.', n: 'Bouclé', tex: 'boucle', size: 120, mode: 'soft-light', op: 1, k: 'Rulos, muy texturada' },
+      { id: 'terciopelo', desc: 'Pelo fino y brillo suave. Elegante y muy agradable.', n: 'Terciopelo', tex: 'terciopelo', size: 160, mode: 'soft-light', op: .8, k: 'Pelo fino y brillo suave' },
+      { id: 'ecocuero', desc: 'Aspecto de cuero y fácil de limpiar. Ideal si hay chicos o mascotas.', n: 'Ecocuero', tex: 'ecocuero', size: 128, mode: 'soft-light', op: .9, k: 'Grano de cuero, liso al tacto' },
     ],
     colores: [
       { n: 'Blanco', c: '#F6F3EC' }, { n: 'Beige', c: '#C9B79C' }, { n: 'Gris claro', c: '#A9ABAD' },
@@ -42,6 +42,7 @@
   D.byId = (id) => D.models.find((m) => m.id === id) || D.models[0];
   D.photo = (m) => BASE + 'assets/' + m.img;
 
+  D.foto = (mat, col, id) => { const m = D.byId(id || 'chaise'); const f = m.fotos && m.fotos[mat || 'original'] && m.fotos[mat || 'original'][col || 'Azul']; return BASE + 'assets/' + (f || m.img); };
   D.mask = (m) => D.photo(m).replace(/\.jpg$/, '.mask.png');
 
   /* Escena: el sofá de frente. La imagen NO está a escala; el color se aproxima
@@ -72,12 +73,15 @@
   }
 
   /* header / footer */
-  D.chrome = function (nav, current) {
+  D.chrome = function (nav, current, opts) {
+    opts = opts || {};
+    if (opts.full) document.body.classList.add('full');
+    if (opts.simple) document.body.classList.add('simple');
     const links = nav.map((l) => `<a href="${l[1]}"${l[0] === current ? ' aria-current="page"' : ''}>${l[0]}</a>`).join('');
     const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex,nofollow'; document.head.append(m);
     document.getElementById('hdr').outerHTML = `<div class="draft">Propuesta de diseño en borrador. No es el sitio oficial de Deco Sillones.</div><header class="hdr"><div class="wrap">
       <a class="logo" href="${nav[0][1]}" aria-label="Deco Sillones, inicio"><span class="logo-mark" aria-hidden="true">Deco</span><span class="logo-txt"><b>Deco Sillones</b><span>Zavalla, Santa Fe</span></span></a>
-      <nav class="nav" aria-label="Principal">${links}</nav>
+      ${opts.simple ? '' : `<nav class="nav" aria-label="Principal">${links}</nav>`}
       <a class="btn btn-wa" href="${waLink('Hola Deco Sillones! Quiero consultar por un sofá.')}" target="_blank" rel="noopener">${WA_ICON}Escribinos</a>
     </div></header>`;
     document.getElementById('ftr').outerHTML = `<footer class="ftr"><div class="wrap">
@@ -85,7 +89,7 @@
       <ul><li><b>Showroom</b></li><li>${D.address}</li><li><a href="${D.maps}" target="_blank" rel="noopener">Cómo llegar</a></li></ul>
       <ul><li><b>Seguinos</b></li><li><a href="${D.ig}" target="_blank" rel="noopener">Instagram @decosillones_</a></li><li><a href="${D.tiktok}" target="_blank" rel="noopener">TikTok @decosillones1</a></li><li><a href="${D.catalogo}" target="_blank" rel="noopener">Catálogo por WhatsApp</a></li></ul>
     </div></footer>
-    <a class="fab" href="${waLink('Hola Deco Sillones! Quiero consultar por un sofá.')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${WA_ICON}<span>Pedir presupuesto</span></a>`;
+    ${opts.simple ? '' : `<a class="fab" href="${waLink('Hola Deco Sillones! Quiero consultar por un sofá.')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${WA_ICON}<span>Pedir presupuesto</span></a>`}`;
     enhance();
   };
 
@@ -177,6 +181,6 @@
     d.addEventListener('input', () => { st.d = +d.value; sync(); });
     $('#cfg-city').addEventListener('input', (e) => { st.city = e.target.value.trim(); sync(); });
     sync();
-    return { setModel(id) { st.model = id; const m = D.byId(id); st.w = m.w[2]; st.d = m.d[2]; sync(); } };
+    return { setSel(mat, col) { st.mat = mat || null; if (col) st.col = col; sync(); }, setModel(id) { st.model = id; const m = D.byId(id); st.w = m.w[2]; st.d = m.d[2]; sync(); } };
   };
 })();
