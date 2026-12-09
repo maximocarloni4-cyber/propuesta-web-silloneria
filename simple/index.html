@@ -38,7 +38,7 @@
         <p class="lead">Fabricamos cada sofá en nuestro taller y lo enviamos a todo el país. Contanos qué necesitás y te pasamos el presupuesto por WhatsApp.</p>
         <div class="hero-actions">
           <a class="btn btn-wa" id="heroWa" target="_blank" rel="noopener"></a>
-          <a class="btn btn-ghost" href="#sofa">Ver el sofá</a>
+          <a class="btn btn-ghost" href="#modelos">Ver modelos</a>
         </div>
       </div>
       <figure class="hero-fig" id="heroFig" style="margin:0"></figure>
@@ -51,10 +51,15 @@
     <li><b>Cuotas sin interés</b><span>Consultá las vigentes.</span></li>
   </ul></div></div>
 
-  <section class="sec" id="sofa"><div class="wrap s-gal">
+  <section class="sec" id="modelos"><div class="wrap">
+    <div class="sec-head"><h2>Nuestros modelos</h2><p>Todos se fabrican al ancho y fondo que necesitás.</p></div>
+    <div class="models" id="models"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0" id="sofa"><div class="wrap s-gal">
     <div class="s-big"><img id="bigImg" alt="Esquinero con chaise"><p id="bigCap"></p></div>
     <div>
-      <h2>Esquinero con chaise</h2>
+      <span class="muted">Destacado</span><h2>Esquinero con chaise, en 4 colores</h2>
       <p class="lead" style="margin:14px 0 6px" id="long"></p>
       <div class="s-thumbs" id="thumbs" aria-label="Colores"></div>
       <dl class="spec" id="spec" style="margin-bottom:24px"></dl>
@@ -93,10 +98,11 @@
 <script src="../shared/app.js"></script>
 <script>
   const D = DECO;
-  D.chrome([['Sofá','#sofa'],['Materiales','#materiales'],['Cómo pedir','#como'],['Showroom','#showroom']]);
+  D.chrome([['Modelos','#modelos'],['Colores','#sofa'],['Materiales','#materiales'],['Cómo pedir','#como'],['Showroom','#showroom']]);
   const wa = D.waLink('Hola Deco Sillones! Quiero pedir presupuesto por un sofá a medida.');
   const h = document.getElementById('heroWa'); h.href = wa; h.innerHTML = D.waIcon + 'Pedir presupuesto';
   document.getElementById('heroFig').innerHTML = '<div class="s-big"><img src="' + D.foto(null,'Azul') + '" alt="Esquinero con chaise a medida"></div>';
+  D.renderModels(document.getElementById('models'),'wa');
   const m = D.byId('chaise'), cols = ['Azul','Blanco','Negro','Marrón'];
   document.getElementById('long').textContent = m.long;
   document.getElementById('spec').innerHTML = `<dt>Ancho</dt><dd>de ${m.w[0]} a ${m.w[1]} cm</dd><dt>Fondo</dt><dd>de ${m.d[0]} a ${m.d[1]} cm</dd><dt>Fabricación</dt><dd>A medida, en Zavalla</dd><dt>Entrega</dt><dd>Envío a todo el país o retiro en showroom</dd>`;

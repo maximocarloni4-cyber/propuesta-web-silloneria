@@ -41,6 +41,11 @@
     <div class="rv" style="--d:.24s"><b data-count="28">0</b><span>combinaciones para ver antes de pedir</span></div>
   </div></section>
 
+  <section class="sec" style="padding-top:0" id="modelos"><div class="wrap">
+    <div class="sec-head rv"><h2>Nuestros modelos</h2><a class="btn btn-ghost" href="catalogo.html">Ver el catálogo</a></div>
+    <div class="models" id="models"></div>
+  </div></section>
+
   <section class="sec" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv"><h2>Mirá cómo queda<br>en cada material.</h2><a class="btn btn-ghost" href="catalogo.html">Ver todo el catálogo</a></div>
     <div class="f-mats">
@@ -50,6 +55,37 @@
         <div class="f-info"><p id="mDesc"></p><div class="f-dots" id="mDots"></div></div>
       </div>
     </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap f-cmp-wrap">
+    <div class="rv l"><h2>Un mismo sofá,<br>dos materiales.</h2>
+      <p class="lead" style="margin:16px 0 22px">Deslizá para comparar cómo cambia el aspecto.</p>
+      <div class="f-cmp-ctl"><div><label for="selA">Izquierda</label><br><select id="selA"></select></div><div><label for="selB">Derecha</label><br><select id="selB"></select></div></div></div>
+    <div class="f-cmp rv r" id="cmp"><img id="cmpA" alt=""><div class="top"><img id="cmpB" alt=""></div><span class="lbl a" id="lblA"></span><span class="lbl b" id="lblB"></span><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar materiales"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv"><h2>Por qué pedirlo en Deco</h2></div>
+    <div class="f-why">
+      <div class="rv"><b>01</b><h3>Hecho a tu medida</h3><p>El ancho y el fondo los definís vos, no el catálogo.</p></div>
+      <div class="rv" style="--d:.1s"><b>02</b><h3>Lo ves antes de pedir</h3><p>28 combinaciones de material y color con fotos reales.</p></div>
+      <div class="rv" style="--d:.2s"><b>03</b><h3>Fabricado en Zavalla</h3><p>Taller propio y showroom para que lo pruebes.</p></div>
+      <div class="rv" style="--d:.3s"><b>04</b><h3>Llega a todo el país</h3><p>Envío a domicilio o retiro en el showroom.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv"><h2>Compará los materiales</h2><p>Orientativo. El taller te confirma según la tela.</p></div>
+    <div class="f-tbl rv"><table>
+      <thead><tr><th>Material</th><th>Tacto</th><th>Cuidado</th><th>Ideal para</th></tr></thead>
+      <tbody>
+        <tr><td>Lino</td><td>Fresco, natural</td><td>Limpieza en seco</td><td>Livings luminosos</td></tr>
+        <tr><td>Pana</td><td>Acanalada, suave</td><td>Cepillado suave</td><td>Ambientes cálidos</td></tr>
+        <tr><td>Chenille</td><td>Felpa corta</td><td>Muy resistente</td><td>Uso intenso, mascotas</td></tr>
+        <tr><td>Bouclé</td><td>Rulos, mullido</td><td>Cuidado delicado</td><td>Diseño moderno</td></tr>
+        <tr><td>Terciopelo</td><td>Pelo fino, brillo</td><td>Cepillado suave</td><td>Espacios elegantes</td></tr>
+        <tr><td>Ecocuero</td><td>Liso, tipo cuero</td><td>Se limpia con paño</td><td>Familias con chicos</td></tr>
+      </tbody></table></div>
   </div></section>
 
   <section class="sec" style="padding-top:0"><div class="wrap">
@@ -74,6 +110,15 @@
     </svg>
   </div></section>
 
+  <section class="sec" style="padding-top:0" id="faq"><div class="wrap f-faq" style="max-width:860px">
+    <div class="sec-head rv"><h2>Preguntas frecuentes</h2></div>
+    <details class="rv"><summary>¿Hacen envíos?</summary><p>Sí, a todo el país. Desde Zavalla hasta tu casa.</p></details>
+    <details class="rv"><summary>¿Puedo pedir una medida distinta?</summary><p>Sí, todos los sofás se fabrican a medida. Pasanos el ancho y el fondo de tu espacio.</p></details>
+    <details class="rv"><summary>¿Puedo elegir cualquier color?</summary><p>Sí. Los colores que ves son de referencia; si querés otro, escribinos y lo vemos.</p></details>
+    <details class="rv"><summary>¿Cuánto cuesta y cuánto tarda?</summary><p>Depende de la medida y del material. Te lo confirmamos por WhatsApp junto con el presupuesto.</p></details>
+    <details class="rv"><summary>¿Tienen cuotas?</summary><p>Consultanos las opciones vigentes cuando pidas el presupuesto.</p></details>
+  </div></section>
+
   <section class="sec" style="padding-top:0" id="showroom"><div class="wrap rv">
     <div class="showroom">
       <div class="brick"><div class="sign">Deco Sillones</div></div>
@@ -95,7 +140,7 @@
 <script src="../shared/app.js"></script>
 <script src="../shared/full.js"></script>
 <script>
-  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['Armador','modelo.html'],['Cómo medir','medir.html']],'Inicio',{full:true});
+  DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['Armador','modelo.html'],['Cómo medir','medir.html'],['Preguntas','#faq']],'Inicio',{full:true});
   FULL.init();
   const D = DECO, hex = Object.fromEntries(D.colores.map(c=>[c.n,c.c]));
   const wa = D.waLink('Hola Deco Sillones! Quiero pedir presupuesto por un sofá a medida.');
@@ -148,6 +193,24 @@
   list.addEventListener('mouseover',e=>{const b=e.target.closest('button'); if(b&&b.dataset.id!==cm){cm=b.dataset.id; show();}});
   dots.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){cc=b.dataset.c; show();}});
   show();
+  // modelos
+  DECO.renderModels(document.getElementById('models'),'page');
+  document.querySelectorAll('#models .model').forEach((n,i)=>{ n.classList.add('rv'); n.style.setProperty('--d',(i%3)*.1+'s'); });
+  // comparador
+  const cols = ['Azul','Blanco','Negro','Marrón'];
+  const optList = [['original','Original']].concat(D.materiales.map(m=>[m.id,m.n]));
+  const selA = document.getElementById('selA'), selB = document.getElementById('selB'), cmp = document.getElementById('cmp');
+  [selA,selB].forEach(sel=>sel.innerHTML = optList.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''));
+  selA.value='lino'; selB.value='ecocuero';
+  const nameOf = id => optList.find(o=>o[0]===id)[1];
+  function cmpPaint(){
+    document.getElementById('cmpB').src = D.foto(selA.value==='original'?null:selA.value,'Marrón');
+    document.getElementById('cmpA').src = D.foto(selB.value==='original'?null:selB.value,'Marrón');
+    document.getElementById('lblA').textContent = nameOf(selA.value); document.getElementById('lblB').textContent = nameOf(selB.value);
+  }
+  selA.onchange = selB.onchange = cmpPaint; cmpPaint();
+  cmp.querySelector('input').addEventListener('input',e=>cmp.style.setProperty('--x',e.target.value+'%'));
+  FULL.watch();
 </script>
 </body>
 </html>

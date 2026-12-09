@@ -65,7 +65,12 @@
     <li><b>Cuotas sin interés</b><span>Consultá las vigentes.</span></li>
   </ul></div></div>
 
-  <section class="sec" style="padding-bottom:0"><div class="wrap">
+  <section class="sec" id="modelos"><div class="wrap">
+    <div class="sec-head"><h2>Empezá desde un modelo</h2><p>Tocá "Armarlo a mi medida" y se carga arriba.</p></div>
+    <div class="models" id="models"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0;padding-bottom:0"><div class="wrap">
     <div class="sec-head rv"><h2>Por qué pedirlo en Deco</h2></div>
     <div class="why">
       <div class="rv"><b>01</b><h3>Hecho a tu medida</h3><p>El ancho y el fondo los definís vos, no el catálogo.</p></div>
@@ -147,8 +152,9 @@
 <div id="ftr"></div>
 <script src="../shared/app.js"></script>
 <script>
-  DECO.chrome([['Armá tu sofá','#armador'],['Materiales','#materiales'],['Cómo pedir','#como'],['Preguntas','#faq'],['Showroom','#showroom']]);
+  DECO.chrome([['Armá tu sofá','#armador'],['Modelos','#modelos'],['Materiales','#materiales'],['Cómo pedir','#como'],['Preguntas','#faq'],['Showroom','#showroom']]);
   const cfg = DECO.mountConfigurator(document.getElementById('cfgRoot'),{model:'chaise'});
+  DECO.renderModels(document.getElementById('models'),'cfg',{onPick:(id)=>cfg.setModel(id)});
   const cols = ['Azul','Blanco','Negro','Marrón'], hex = Object.fromEntries(DECO.colores.map(c=>[c.n,c.c]));
   document.getElementById('mats').innerHTML = DECO.materiales.map(x => `<article class="mat" data-mat="${x.id}">
     <div class="ph cut"><img src="${DECO.foto(x.id,'Azul')}" alt="Esquinero en ${x.n}" loading="lazy"></div>

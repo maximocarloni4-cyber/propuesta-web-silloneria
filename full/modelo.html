@@ -14,8 +14,8 @@
 <div id="hdr"></div>
 <main>
   <section class="f-page" style="padding-bottom:10px"><div class="wrap">
-    <p class="f-crumb rv"><a href="catalogo.html">Catálogo</a> / Esquinero con chaise</p>
-    <h1 class="rv" style="--d:.08s">Esquinero con chaise</h1>
+    <p class="f-crumb rv"><a href="catalogo.html">Catálogo</a> / <span id="crumbN">Esquinero con chaise</span></p>
+    <h1 class="rv" id="ttl" style="--d:.08s">Esquinero con chaise</h1>
   </div></section>
   <section class="sec" style="padding-top:20px"><div class="wrap f-ficha">
     <div class="rv l">
@@ -26,7 +26,7 @@
       <a class="btn btn-wa" id="wa" target="_blank" rel="noopener"></a></div>
   </div></section>
   <section class="sec" style="padding-top:0"><div class="wrap" id="cfgRoot"></div></section>
-  <section class="sec" style="padding-top:0"><div class="wrap">
+  <section class="sec" id="galSec" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv"><h2>Las 28 combinaciones</h2><p>Tocá una para verla grande.</p></div>
     <div class="f-gal" id="gal"></div>
   </div></section>
@@ -38,24 +38,26 @@
   DECO.chrome([['Inicio','index.html'],['Catálogo','catalogo.html'],['Armador','modelo.html'],['Cómo medir','medir.html']],'Armador',{full:true});
   FULL.init();
   const D = DECO, hex = Object.fromEntries(D.colores.map(c=>[c.n,c.c]));
-  const m = D.byId('chaise'), q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(location.search); const m = D.byId(q.get('m') || 'chaise'); const isCh = !!m.fotos;
   let mat = q.get('mat') || null, col = q.get('col') || 'Azul';
   if (mat && !D.materiales.find(x=>x.id===mat)) mat = null;
   if (!['Azul','Blanco','Negro','Marrón'].includes(col)) col = 'Azul';
   document.getElementById('long').textContent = m.long;
   document.getElementById('spec').innerHTML = `<dt>Ancho</dt><dd>de ${m.w[0]} a ${m.w[1]} cm</dd><dt>Fondo</dt><dd>de ${m.d[0]} a ${m.d[1]} cm</dd><dt>Fabricación</dt><dd>A medida, en Zavalla</dd><dt>Entrega</dt><dd>Envío a todo el país o retiro en showroom</dd>`;
+  document.title = m.name + ' · Deco Sillones'; document.getElementById('ttl').textContent = m.name; document.getElementById('crumbN').textContent = m.name;
   const wa = document.getElementById('wa'); wa.innerHTML = D.waIcon+'Consultar este modelo';
-  const cfg = DECO.mountConfigurator(document.getElementById('cfgRoot'),{model:'chaise',fixedModel:true});
+  const cfg = DECO.mountConfigurator(document.getElementById('cfgRoot'),{model:m.id,fixedModel:true});
   const vc = document.getElementById('vCard'), th = document.getElementById('thumbs');
   const name = ()=>(mat?D.materiales.find(x=>x.id===mat).n:'Original')+' · '+col;
   function sync(push){
-    FULL.swap(vc, D.foto(mat,col));
+    FULL.swap(vc, D.foto(mat,col,m.id));
     th.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.c===col));
-    wa.href = D.waLink('Hola Deco Sillones! Quiero consultar por el esquinero con chaise ('+name()+').');
-    if (push) cfg.setSel(mat, col);
+    wa.href = D.waLink('Hola Deco Sillones! Quiero consultar por ' + m.name + (isCh ? ' (' + name() + ')' : '') + '.');
+    if (push) cfg.setSel(mat, isCh ? col : null);
   }
-  th.innerHTML = ['Azul','Blanco','Negro','Marrón'].map(c=>`<button type="button" data-c="${c}" aria-label="${c}" title="${c}"><img src="${D.foto(mat,c)}" alt="${c}"></button>`).join('');
-  th.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){col=b.dataset.c; th.querySelectorAll('img').forEach((i,k)=>i.src=D.foto(mat,['Azul','Blanco','Negro','Marrón'][k])); sync(true);}});
+  if (!isCh) { th.style.display='none'; document.getElementById('galSec').style.display='none'; }
+  th.innerHTML = ['Azul','Blanco','Negro','Marrón'].map(c=>`<button type="button" data-c="${c}" aria-label="${c}" title="${c}"><img src="${D.foto(mat,c,m.id)}" alt="${c}"></button>`).join('');
+  th.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){col=b.dataset.c; th.querySelectorAll('img').forEach((i,k)=>i.src=D.foto(mat,['Azul','Blanco','Negro','Marrón'][k],m.id)); sync(true);}});
   sync(true);
   // galería
   const zoom = FULL.lightbox();
