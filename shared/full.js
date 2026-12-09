@@ -53,7 +53,7 @@
   }
 
 
-  F.nav = [['Inicio','index.html'],['Catálogo','catalogo.html'],['Armador','modelo.html'],['Cotizador','cotizador.html'],['Guías','guias.html']];
+  F.nav = [['Inicio','index.html'],['Catálogo','catalogo.html'],['Armador','modelo.html'],['Guías','guias.html']];
 
   // ---- Mi selección: guarda combinaciones y las manda juntas por WhatsApp ----
   const KEY = 'deco.favs';

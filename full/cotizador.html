@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cotizador · Deco Sillones</title>
+<title>Armá tu sofá paso a paso · Deco Sillones</title>
 <meta name="description" content="Pedí tu presupuesto en cinco pasos.">
 <link rel="canonical" href="https://www.decosillones.com.ar/cotizador.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deco Sillones">
-<meta property="og:title" content="Cotizador · Deco Sillones">
+<meta property="og:title" content="Armá tu sofá paso a paso · Deco Sillones">
 <meta property="og:description" content="Pedí tu presupuesto en cinco pasos.">
 <meta property="og:url" content="https://www.decosillones.com.ar/cotizador.html">
 <meta property="og:image" content="https://www.decosillones.com.ar/assets/esquinero-chaise.jpg">
@@ -17,15 +17,15 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/styles.css?v=1796857344">
-<link rel="stylesheet" href="../shared/full.css?v=1796857344">
+<link rel="stylesheet" href="../shared/styles.css?v=1796859041">
+<link rel="stylesheet" href="../shared/full.css?v=1796859041">
 </head>
 <body>
 <div id="hdr"></div>
 <main>
   <section class="f-page"><div class="wrap">
-    <h1 class="rv">Pedí tu<br>presupuesto.</h1>
-    <p class="rv" style="--d:.1s">Cinco pasos y te llega el pedido armado por WhatsApp.</p>
+    <h1 class="rv">Tu sofá,<br>paso a paso.</h1>
+    <p class="rv" style="--d:.1s">Cinco preguntas y terminás en el armador con todo cargado. <a href="modelo.html">Ir directo al armador</a></p>
   </div></section>
   <section class="sec" style="padding-top:10px"><div class="wrap f-wiz">
     <div class="f-sticky"><div class="f-card" style="aspect-ratio:3/2"><img id="pv" alt="Vista previa del sofá" style="object-fit:contain;padding:4%"></div><p id="pvCap" style="margin-top:12px;color:var(--muted)"></p></div>
@@ -41,17 +41,17 @@
         <div class="f-field"><label for="city">Tu ciudad</label><input type="text" id="city" placeholder="Ej: Rosario"></div>
         <div class="f-field"><label>Entrega</label><div class="f-opts"><button type="button" class="f-opt" data-dl="envio" aria-pressed="true"><b>Envío</b><small>A tu domicilio</small></button><button type="button" class="f-opt" data-dl="retiro" aria-pressed="false"><b>Retiro</b><small>En el showroom</small></button></div></div>
         <ul class="f-sum" id="sum"></ul>
-        <a class="btn btn-wa" id="go" target="_blank" rel="noopener"></a> <span id="heartBox"></span></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="btn btn-wa" id="arm" style="background:var(--ink)">Ver y ajustar en el armador</a><a class="btn btn-wa" id="go" target="_blank" rel="noopener"></a><span id="heartBox"></span></div></div>
       <div class="f-nav"><button type="button" class="btn btn-ghost" id="bk">Atrás</button><button type="button" class="btn btn-wa" id="nx" style="background:var(--ink)">Siguiente</button></div>
     </div>
   </div></section>
 </main>
 <div id="ftr"></div>
-<script src="../shared/app.js?v=1796857344"></script>
+<script src="../shared/app.js?v=1796859041"></script>
 <script src="../shared/analytics.js"></script>
-<script src="../shared/full.js?v=1796857344"></script>
+<script src="../shared/full.js?v=1796859041"></script>
 <script>
-  DECO.chrome(FULL.nav,'Cotizador',{full:true});
+  DECO.chrome(FULL.nav,'Armador',{full:true});
   FULL.init();
   const D = DECO, hex = Object.fromEntries(D.colores.map(c=>[c.n,c.c]));
   const st = {s:0, m:'chaise', w:null, d:null, mat:null, col:'Azul', city:'', dl:'envio'};
@@ -74,6 +74,7 @@
     document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.col));
     document.querySelectorAll('[data-dl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dl===st.dl));
     $('sum').innerHTML = [['Modelo',m.name],['Medidas',st.w+' x '+st.d+' cm'],['Material',tName()],['Color',st.col],['Entrega',st.dl==='envio'?'Envío':'Retiro']].map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('');
+    $('arm').href = 'modelo.html?m='+st.m+(st.mat?'&mat='+st.mat:'')+'&col='+encodeURIComponent(st.col)+'&w='+st.w+'&d='+st.d;
     $('go').href = D.waLink(msg()); $('go').innerHTML = D.waIcon+'Enviar por WhatsApp';
     $('heartBox').innerHTML = FULL.heart({m:st.m,mat:st.mat,col:M().fotos?st.col:null},'Guardar');
   }

@@ -12,15 +12,15 @@
     address: 'Sarmiento 2999, Zavalla, Santa Fe',
     // Imágenes de frente, recortadas al borde: se escalan por centímetro en el armador
     models: [
-      { id: 'chaise', blend: 'color', name: 'Esquinero con chaise', img: 'esquinero-chaise.jpg', fotos: {"boucle": {"Azul": "chaise-boucle-azul.jpg", "Blanco": "chaise-boucle-blanco.jpg", "Marrón": "chaise-boucle-marron.jpg", "Negro": "chaise-boucle-negro.jpg"}, "chenille": {"Azul": "chaise-chenille-azul.jpg", "Blanco": "chaise-chenille-blanco.jpg", "Marrón": "chaise-chenille-marron.jpg", "Negro": "chaise-chenille-negro.jpg"}, "ecocuero": {"Azul": "chaise-ecocuero-azul.jpg", "Blanco": "chaise-ecocuero-blanco.jpg", "Marrón": "chaise-ecocuero-marron.jpg", "Negro": "chaise-ecocuero-negro.jpg"}, "lino": {"Azul": "chaise-lino-azul.jpg", "Blanco": "chaise-lino-blanco.jpg", "Marrón": "chaise-lino-marron.jpg", "Negro": "chaise-lino-negro.jpg"}, "original": {"Blanco": "chaise-original-blanco.jpg", "Marrón": "chaise-original-marron.jpg", "Negro": "chaise-original-negro.jpg", "Azul": "esquinero-chaise.jpg"}, "pana": {"Azul": "chaise-pana-azul.jpg", "Blanco": "chaise-pana-blanco.jpg", "Marrón": "chaise-pana-marron.jpg", "Negro": "chaise-pana-negro.jpg"}, "terciopelo": {"Azul": "chaise-terciopelo-azul.jpg", "Blanco": "chaise-terciopelo-blanco.jpg", "Marrón": "chaise-terciopelo-marron.jpg", "Negro": "chaise-terciopelo-negro.jpg"}}, w: [250, 400, 320], d: [90, 110, 95],
+      { id: 'chaise', blend: 'color', name: 'Esquinero con chaise', img: 'esquinero-chaise.webp', fotos: {"boucle": {"Azul": "chaise-boucle-azul.webp", "Blanco": "chaise-boucle-blanco.webp", "Marrón": "chaise-boucle-marron.webp", "Negro": "chaise-boucle-negro.webp"}, "chenille": {"Azul": "chaise-chenille-azul.webp", "Blanco": "chaise-chenille-blanco.webp", "Marrón": "chaise-chenille-marron.webp", "Negro": "chaise-chenille-negro.webp"}, "ecocuero": {"Azul": "chaise-ecocuero-azul.webp", "Blanco": "chaise-ecocuero-blanco.webp", "Marrón": "chaise-ecocuero-marron.webp", "Negro": "chaise-ecocuero-negro.webp"}, "lino": {"Azul": "chaise-lino-azul.webp", "Blanco": "chaise-lino-blanco.webp", "Marrón": "chaise-lino-marron.webp", "Negro": "chaise-lino-negro.webp"}, "original": {"Blanco": "chaise-original-blanco.webp", "Marrón": "chaise-original-marron.webp", "Negro": "chaise-original-negro.webp", "Azul": "esquinero-chaise.webp"}, "pana": {"Azul": "chaise-pana-azul.webp", "Blanco": "chaise-pana-blanco.webp", "Marrón": "chaise-pana-marron.webp", "Negro": "chaise-pana-negro.webp"}, "terciopelo": {"Azul": "chaise-terciopelo-azul.webp", "Blanco": "chaise-terciopelo-blanco.webp", "Marrón": "chaise-terciopelo-marron.webp", "Negro": "chaise-terciopelo-negro.webp"}}, w: [250, 400, 320], d: [90, 110, 95],
         desc: 'Con chaise larga, por ejemplo 2,00 x 3,50 m.', long: 'Esquinero con chaise a medida. Elegís el lado, el ancho y el fondo, y lo fabricamos para tu espacio.' },
-      { id: 'sillon', blend: 'multiply', name: 'Sillón de un cuerpo', img: 'sillon-1-cuerpo.jpg', w: [70, 110, 90], d: [80, 100, 88],
+      { id: 'sillon', blend: 'multiply', name: 'Sillón de un cuerpo', img: 'sillon-1-cuerpo.webp', w: [70, 110, 90], d: [80, 100, 88],
         desc: 'Compacto, para rincones de lectura y espacios chicos.', long: 'Sillón de un cuerpo, cómodo y compacto. Lo hacemos al ancho que entre en tu rincón.' },
-      { id: 'dos', blend: 'color', name: 'Sofá de 2 cuerpos', img: 'sofa-2-cuerpos.jpg', w: [130, 200, 150], d: [75, 95, 85],
+      { id: 'dos', blend: 'color', name: 'Sofá de 2 cuerpos', img: 'sofa-2-cuerpos.webp', w: [130, 200, 150], d: [75, 95, 85],
         desc: 'El clásico de dos cuerpos, al ancho de tu pared.', long: 'Sofá de dos cuerpos con el ancho y el fondo que le sirven a tu espacio.' },
-      { id: 'puff', blend: 'multiply', name: 'Sofá con puff', img: 'sofa-con-puff.jpg', w: [170, 260, 200], d: [85, 105, 92],
+      { id: 'puff', blend: 'multiply', name: 'Sofá con puff', img: 'sofa-con-puff.webp', w: [170, 260, 200], d: [85, 105, 92],
         desc: 'Con puff para estirar las piernas y armar tu rincón.', long: 'Sofá con puff a medida, para livings donde querés más lugar para descansar sin ocupar de más.' },
-      { id: 'clasico', blend: 'multiply', name: 'Esquinero clásico', img: 'esquinero-clasico.jpg', w: [250, 400, 330], d: [90, 110, 95],
+      { id: 'clasico', blend: 'multiply', name: 'Esquinero clásico', img: 'esquinero-clasico.webp', w: [250, 400, 330], d: [90, 110, 95],
         desc: 'Esquinero capitoné, del tamaño de tu living.', long: 'Esquinero fabricado según el plano de tu living. Nos pasás las medidas de la pared y lo diseñamos para que entre justo.' },
     ],
     // Materiales de ejemplo (el taller define los reales). Cada uno se puede pedir en cualquier color.
@@ -144,7 +144,7 @@
   D.mountConfigurator = function (root, opts) {
     opts = opts || {};
     const st = { model: opts.model || D.models[0].id, mat: opts.mat || null, col: opts.col || null, city: '', delivery: 'envio' };
-    const m0 = D.byId(st.model); st.w = m0.w[2]; st.d = m0.d[2];
+    const m0 = D.byId(st.model); const cl = (v, r) => (v >= r[0] && v <= r[1]) ? v : r[2]; st.w = cl(+opts.w, m0.w); st.d = cl(+opts.d, m0.d);
     root.innerHTML = `<div class="cfg">
       <div class="cfg-view"><div data-stage></div><p class="cfg-cap" aria-live="polite" data-cap></p><p class="cfg-ref">Imagen de referencia, no está a escala: el ancho y el fondo que elegís se fabrican a pedido. La imagen es solo de referencia: el material y el color que elegís se anotan en el pedido; la elección final la hacés con el taller.</p></div>
       <form class="cfg-form" onsubmit="return false">
