@@ -20,7 +20,7 @@
         desc: 'Con puff para estirar las piernas y armar tu rincón.', long: 'Sofá con puff a medida, para livings donde querés más lugar para descansar sin ocupar de más.' },
       { id: 'clasico', blend: 'multiply', name: 'Esquinero clásico', img: 'esquinero-clasico.jpg', w: [250, 400, 330], d: [90, 110, 95],
         desc: 'Esquinero capitoné, del tamaño de tu living.', long: 'Esquinero fabricado según el plano de tu living. Nos pasás las medidas de la pared y lo diseñamos para que entre justo.' },
-      { id: 'chaise', blend: 'color', name: 'Esquinero con chaise', img: 'esquinero-chaise.jpg', w: [250, 400, 320], d: [90, 110, 95],
+      { id: 'chaise', blend: 'color', name: 'Esquinero con chaise', img: 'esquinero-chaise.jpg', variants: { Azul: 'esquinero-chaise.jpg', Blanco: 'esquinero-chaise-blanco.jpg', Negro: 'esquinero-chaise-negro.jpg', 'Marrón': 'esquinero-chaise-marron.jpg' }, w: [250, 400, 320], d: [90, 110, 95],
         desc: 'Con chaise larga, por ejemplo 2,00 x 3,50 m.', long: 'Esquinero con chaise a medida. Elegís el lado, el ancho y el fondo, y lo fabricamos para tu espacio.' },
     ],
     // Materiales de ejemplo (el taller define los reales). Cada uno se puede pedir en cualquier color.
@@ -54,14 +54,10 @@
 
   /* Escena: el sofá de frente. La imagen NO está a escala; el color se aproxima
      teñiendo solo la silueta del sofá (la luz y la sombra de la foto se conservan). */
-  D.stage = function (m, mat, col) {
-    const k = D.mask(m), sh = k.replace('.mask.', '.shade.') + '?v=5';
-    let lay = '', cls = '';
-    if (false) {
-      cls = ' on';
-      lay = `<i class="l-c" style="background:${col.c}"></i><i class="l-s" style="background-image:url('${sh}')"></i>`;
-    }
-    return `<div class="stage"><div class="stage-sofa${cls}" style="--mk:url('${k}')"><img src="${D.photo(m)}" alt="${m.name}, imagen de referencia">${lay}</div></div>`;
+  D.stage = function (m, col) {
+    const f = m.variants && col && m.variants[col];
+    const src = f ? BASE + 'assets/' + f : D.photo(m);
+    return `<div class="stage"><div class="stage-sofa"><img src="${src}" alt="${m.name}${f ? ' en color ' + col.toLowerCase() : ''}, imagen de referencia"></div></div>`;
   };
 
   D.quote = function (st) {
@@ -159,9 +155,12 @@
       $('[data-dmin]').textContent = m.d[0] + ' cm'; $('[data-dmax]').textContent = m.d[1] + ' cm';
       w.setAttribute('aria-valuetext', st.w + ' centímetros'); d.setAttribute('aria-valuetext', st.d + ' centímetros');
       $('[data-wo]').textContent = st.w + ' cm'; $('[data-do]').textContent = st.d + ' cm';
-      const key = m.id;
-      if (shownImg !== key) { $('[data-stage]').innerHTML = D.stage(m, null, D.colores.find((x) => x.n === st.col)); shownImg = key; }
+      if (m.variants && !m.variants[st.col]) st.col = 'Azul';
+      const key = m.id + '|' + st.col;
+      if (shownImg !== key) { $('[data-stage]').innerHTML = D.stage(m, st.col); shownImg = key; }
       $('[data-cap]').innerHTML = `<b>${m.name}</b> · ${st.w} x ${st.d} cm`;
+      const swk = m.id;
+      if ($('[data-sw]').dataset.for !== swk) { $('[data-sw]').dataset.for = swk; $('[data-sw]').innerHTML = (m.variants ? [] : [{ n: '', c: '' }]).concat(D.colores.filter((c) => !m.variants || m.variants[c.n])).map((c) => `<button type="button" data-t="${c.n}" class="${c.c ? '' : 'sw-orig'}" style="${c.c ? 'background:' + c.c : ''}" aria-label="${c.n || 'Original'}" title="${c.n || 'Original'}" aria-pressed="false"></button>`).join(''); }
       $('[data-swn]').textContent = st.col || 'Original';
       
       $('[data-send]').href = waLink(D.quote(st));
@@ -178,7 +177,7 @@
     }
     $('[data-mat]').innerHTML = '<button type="button" class="chip" data-m="">Original</button>' + D.materiales.map((x) => `<button type="button" class="chip" data-m="${x.id}" title="${x.k}">${x.n}</button>`).join('');
     $('[data-mat]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.mat = b.dataset.m || null; sync(); } });
-    $('[data-sw]').innerHTML = [{ n: '', c: '' }].concat(D.colores).map((c) => `<button type="button" data-t="${c.n}" class="${c.c ? '' : 'sw-orig'}" style="${c.c ? 'background:' + c.c : ''}" aria-label="${c.n}" title="${c.n}" aria-pressed="false"></button>`).join('');
+    $('[data-sw]').dataset.for = '';
     $('[data-sw]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.col = b.dataset.t || null; sync(); } });
     $('[data-del]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.delivery = b.dataset.v; sync(); } });
     w.addEventListener('input', () => { st.w = +w.value; sync(); });
