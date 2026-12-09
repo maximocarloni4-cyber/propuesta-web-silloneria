@@ -20,7 +20,7 @@
         desc: 'Con puff para estirar las piernas y armar tu rincón.', long: 'Sofá con puff a medida, para livings donde querés más lugar para descansar sin ocupar de más.' },
       { id: 'clasico', blend: 'multiply', name: 'Esquinero clásico', img: 'esquinero-clasico.jpg', w: [250, 400, 330], d: [90, 110, 95],
         desc: 'Esquinero capitoné, del tamaño de tu living.', long: 'Esquinero fabricado según el plano de tu living. Nos pasás las medidas de la pared y lo diseñamos para que entre justo.' },
-      { id: 'chaise', blend: 'color', name: 'Esquinero con chaise', img: 'esquinero-chaise.jpg', variants: { Azul: 'esquinero-chaise.jpg', Blanco: 'esquinero-chaise-blanco.jpg', Negro: 'esquinero-chaise-negro.jpg', 'Marrón': 'esquinero-chaise-marron.jpg' }, variantsCuero: { Azul: 'esquinero-chaise-cuero-azul.jpg', Blanco: 'esquinero-chaise-cuero-blanco.jpg', Negro: 'esquinero-chaise-cuero-negro.jpg', 'Marrón': 'esquinero-chaise-cuero-marron.jpg' }, w: [250, 400, 320], d: [90, 110, 95],
+      { id: 'chaise', blend: 'color', name: 'Esquinero con chaise', img: 'esquinero-chaise.jpg', fotos: {"boucle": {"Azul": "chaise-boucle-azul.jpg", "Blanco": "chaise-boucle-blanco.jpg", "Marrón": "chaise-boucle-marron.jpg", "Negro": "chaise-boucle-negro.jpg"}, "chenille": {"Azul": "chaise-chenille-azul.jpg", "Blanco": "chaise-chenille-blanco.jpg", "Marrón": "chaise-chenille-marron.jpg", "Negro": "chaise-chenille-negro.jpg"}, "ecocuero": {"Azul": "chaise-ecocuero-azul.jpg", "Blanco": "chaise-ecocuero-blanco.jpg", "Marrón": "chaise-ecocuero-marron.jpg", "Negro": "chaise-ecocuero-negro.jpg"}, "lino": {"Azul": "chaise-lino-azul.jpg", "Blanco": "chaise-lino-blanco.jpg", "Marrón": "chaise-lino-marron.jpg", "Negro": "chaise-lino-negro.jpg"}, "original": {"Blanco": "chaise-original-blanco.jpg", "Marrón": "chaise-original-marron.jpg", "Negro": "chaise-original-negro.jpg", "Azul": "esquinero-chaise.jpg"}, "pana": {"Azul": "chaise-pana-azul.jpg", "Blanco": "chaise-pana-blanco.jpg", "Marrón": "chaise-pana-marron.jpg", "Negro": "chaise-pana-negro.jpg"}, "terciopelo": {"Azul": "chaise-terciopelo-azul.jpg", "Blanco": "chaise-terciopelo-blanco.jpg", "Marrón": "chaise-terciopelo-marron.jpg", "Negro": "chaise-terciopelo-negro.jpg"}}, w: [250, 400, 320], d: [90, 110, 95],
         desc: 'Con chaise larga, por ejemplo 2,00 x 3,50 m.', long: 'Esquinero con chaise a medida. Elegís el lado, el ancho y el fondo, y lo fabricamos para tu espacio.' },
     ],
     // Materiales de ejemplo (el taller define los reales). Cada uno se puede pedir en cualquier color.
@@ -55,7 +55,7 @@
   /* Escena: el sofá de frente. La imagen NO está a escala; el color se aproxima
      teñiendo solo la silueta del sofá (la luz y la sombra de la foto se conservan). */
   D.stage = function (m, col, mat) {
-    const set = mat === 'ecocuero' && m.variantsCuero ? m.variantsCuero : m.variants;
+    const set = m.fotos && m.fotos[mat || 'original'];
     const f = set && col && set[col];
     const src = f ? BASE + 'assets/' + f : D.photo(m);
     return `<div class="stage"><div class="stage-sofa"><img src="${src}" alt="${m.name}${f ? ' en color ' + col.toLowerCase() : ''}, imagen de referencia"></div></div>`;
@@ -156,12 +156,12 @@
       $('[data-dmin]').textContent = m.d[0] + ' cm'; $('[data-dmax]').textContent = m.d[1] + ' cm';
       w.setAttribute('aria-valuetext', st.w + ' centímetros'); d.setAttribute('aria-valuetext', st.d + ' centímetros');
       $('[data-wo]').textContent = st.w + ' cm'; $('[data-do]').textContent = st.d + ' cm';
-      if (m.variants && !m.variants[st.col]) st.col = 'Azul';
+      if (m.fotos && !m.fotos.original[st.col]) st.col = 'Azul';
       const key = m.id + '|' + st.col + '|' + st.mat;
       if (shownImg !== key) { $('[data-stage]').innerHTML = D.stage(m, st.col, st.mat); shownImg = key; }
       $('[data-cap]').innerHTML = `<b>${m.name}</b> · ${st.w} x ${st.d} cm`;
       const swk = m.id;
-      if ($('[data-sw]').dataset.for !== swk) { $('[data-sw]').dataset.for = swk; $('[data-sw]').innerHTML = (m.variants ? [] : [{ n: '', c: '' }]).concat(D.colores.filter((c) => !m.variants || m.variants[c.n])).map((c) => `<button type="button" data-t="${c.n}" class="${c.c ? '' : 'sw-orig'}" style="${c.c ? 'background:' + c.c : ''}" aria-label="${c.n || 'Original'}" title="${c.n || 'Original'}" aria-pressed="false"></button>`).join(''); }
+      if ($('[data-sw]').dataset.for !== swk) { $('[data-sw]').dataset.for = swk; $('[data-sw]').innerHTML = (m.fotos ? [] : [{ n: '', c: '' }]).concat(D.colores.filter((c) => !m.fotos || m.fotos.original[c.n])).map((c) => `<button type="button" data-t="${c.n}" class="${c.c ? '' : 'sw-orig'}" style="${c.c ? 'background:' + c.c : ''}" aria-label="${c.n || 'Original'}" title="${c.n || 'Original'}" aria-pressed="false"></button>`).join(''); }
       $('[data-swn]').textContent = st.col || 'Original';
       
       $('[data-send]').href = waLink(D.quote(st));
