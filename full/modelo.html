@@ -13,19 +13,10 @@
 <body>
 <div id="hdr"></div>
 <main>
-  <section class="f-page" style="padding-bottom:10px"><div class="wrap">
-    <p class="f-crumb rv"><a href="catalogo.html">Catálogo</a> / <span id="crumbN">Esquinero con chaise</span></p>
-    <h1 class="rv" id="ttl" style="--d:.08s">Esquinero con chaise</h1>
+  <section class="sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
+    <h1 class="rv" style="font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:22px">Armá tu sofá</h1>
+    <div id="cfgRoot"></div>
   </div></section>
-  <section class="sec" style="padding-top:20px"><div class="wrap f-ficha">
-    <div class="rv l">
-      <div class="f-card" id="vCard"><img alt="" class="off"><img alt=""></div>
-      <div class="f-thumbs" id="thumbs"></div>
-    </div>
-    <div class="rv r"><p class="lead" id="long"></p><dl class="spec" id="spec"></dl>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="btn btn-wa" id="wa" target="_blank" rel="noopener"></a><span id="heartBox"></span></div></div>
-  </div></section>
-  <section class="sec" style="padding-top:0"><div class="wrap" id="cfgRoot"></div></section>
 </main>
 <div id="ftr"></div>
 <script src="../shared/app.js"></script>
@@ -38,25 +29,18 @@
   let mat = q.get('mat') || null, col = q.get('col') || 'Azul';
   if (mat && !D.materiales.find(x=>x.id===mat)) mat = null;
   if (!['Azul','Blanco','Negro','Marrón'].includes(col)) col = 'Azul';
-  document.getElementById('long').textContent = m.long;
-  document.getElementById('spec').innerHTML = `<dt>Ancho</dt><dd>de ${m.w[0]} a ${m.w[1]} cm</dd><dt>Fondo</dt><dd>de ${m.d[0]} a ${m.d[1]} cm</dd><dt>Fabricación</dt><dd>A medida, en Zavalla</dd><dt>Entrega</dt><dd>Envío a todo el país o retiro en showroom</dd>`;
-  document.title = m.name + ' · Deco Sillones'; document.getElementById('ttl').textContent = m.name; document.getElementById('crumbN').textContent = m.name;
-  const wa = document.getElementById('wa'); wa.innerHTML = D.waIcon+'Consultar este modelo';
-  let ready = false;
-  const cfg = DECO.mountConfigurator(document.getElementById('cfgRoot'),{model:m.id, mat, col: isCh ? col : null, onModel:(id)=>{ location.href='modelo.html?m='+id; }, onChange:(st)=>{ if(!ready) return; const nm = st.mat||null, nc = isCh ? (st.col||col) : null; if (nm!==mat || (isCh && nc!==col)) { mat = nm; if (isCh) col = nc; th.querySelectorAll('img').forEach((i,k)=>i.src=D.foto(mat,['Azul','Blanco','Negro','Marrón'][k],m.id)); sync(false); } }});
-  const vc = document.getElementById('vCard'), th = document.getElementById('thumbs');
-  const name = ()=>(mat?D.materiales.find(x=>x.id===mat).n:'Original')+' · '+col;
-  function sync(push){
-    FULL.swap(vc, D.foto(mat,col,m.id));
-    th.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.c===col));
-    document.getElementById('heartBox').innerHTML = FULL.heart({m:m.id, mat:mat, col: isCh ? col : null}, 'Guardar');
-    wa.href = D.waLink('Hola Deco Sillones! Quiero consultar por ' + m.name + (isCh ? ' (' + name() + ')' : '') + '.');
-    if (push) cfg.setSel(mat, isCh ? col : null);
-  }
-  if (!isCh) th.style.display='none';
-  th.innerHTML = ['Azul','Blanco','Negro','Marrón'].map(c=>`<button type="button" data-c="${c}" aria-label="${c}" title="${c}"><img src="${D.foto(mat,c,m.id)}" alt="${c}"></button>`).join('');
-  th.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){col=b.dataset.c; th.querySelectorAll('img').forEach((i,k)=>i.src=D.foto(mat,['Azul','Blanco','Negro','Marrón'][k],m.id)); sync(true);}});
-  sync(true); ready = true;
+  const first = q.get('m');
+  const cfg = DECO.mountConfigurator(document.getElementById('cfgRoot'),{model:m.id, mat, col: isCh ? col : null, onChange:(st)=>{
+    const mm = D.byId(st.model||st.m||m.id);
+    const send = document.querySelector('[data-send]'); if(!send) return;
+    let hb = document.getElementById('heartBox');
+    if(!hb){ hb = document.createElement('div'); hb.id='heartBox'; hb.style.marginTop='12px'; send.parentNode.appendChild(hb); }
+    const it = {m:mm.id, mat:st.mat||null, col: mm.fotos ? (st.col||null) : null};
+    const key = JSON.stringify(it);
+    if (hb.dataset.k !== key) { hb.dataset.k = key; hb.innerHTML = FULL.heart(it,'Guardar en Mi selección'); }
+    history.replaceState(null,'','modelo.html?m='+mm.id+(it.mat?'&mat='+it.mat:'')+(it.col?'&col='+encodeURIComponent(it.col):''));
+    document.title = mm.name + ' · Deco Sillones';
+  }});
   FULL.watch();
 </script>
 </body>
