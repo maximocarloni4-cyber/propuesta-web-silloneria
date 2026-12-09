@@ -102,7 +102,14 @@
       <a class="logo" href="${nav[0][1]}" aria-label="Deco Sillones, inicio"><span class="logo-mark" aria-hidden="true">Deco</span><span class="logo-txt"><b>Deco Sillones</b><span>Zavalla, Santa Fe</span></span></a>
       ${opts.simple ? '' : `<nav class="nav" aria-label="Principal">${links}</nav>`}
       <a class="btn btn-wa" href="${waLink('Hola Deco Sillones! Quiero consultar por un sofá.')}" target="_blank" rel="noopener">${WA_ICON}Escribinos</a>
-    </div></header>`;
+      <button type="button" class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Menú">${links}<a class="mnav-wa" href="${waLink('Hola Deco Sillones! Quiero consultar por un sofá.')}" target="_blank" rel="noopener">${WA_ICON}Escribinos por WhatsApp</a></nav></header>`;
+    const hdr = document.querySelector('.hdr'), bg = hdr.querySelector('.burger');
+    const setMenu = (v) => { hdr.classList.toggle('menu-open', v); bg.setAttribute('aria-expanded', v); bg.setAttribute('aria-label', v ? 'Cerrar menú' : 'Abrir menú'); };
+    bg.addEventListener('click', () => setMenu(!hdr.classList.contains('menu-open')));
+    hdr.querySelector('.mnav').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
     document.getElementById('ftr').outerHTML = `<footer class="ftr"><div class="wrap">
       <div><b style="font-family:var(--serif);font-weight:400;font-size:1.5rem">Deco Sillones</b><p class="muted" style="margin-top:6px">Sofás a medida, fabricados en Zavalla.<br>Envíos a todo el país.</p></div>
       <ul><li><b>Showroom</b></li><li>${D.address}</li><li><a href="${D.maps}" target="_blank" rel="noopener">Cómo llegar</a></li></ul>
