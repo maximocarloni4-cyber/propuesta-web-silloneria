@@ -70,6 +70,17 @@
     return msg;
   };
 
+
+  // Pagos, envíos y garantía. Lo marcado con <mark class="tbd"> es un dato que tiene que confirmar el dueño.
+  const TBD = (t) => `<mark class="tbd" title="Dato a confirmar con Deco Sillones">${t}</mark>`;
+  D.infoHTML = `<div class="pinfo">
+    <div><h3>Formas de pago</h3><p>Seña para empezar la fabricación y saldo al entregar. Medios: ${TBD('transferencia, efectivo y tarjetas')}. Cuotas: ${TBD('según promoción vigente')}.</p></div>
+    <div><h3>Envíos</h3><p>A todo el país. Costo según la zona: ${TBD('tabla de costos por zona')}. En Zavalla y alrededores: ${TBD('sin cargo / costo')}.</p></div>
+    <div><h3>Fabricación</h3><p>Cada sofá se hace a pedido en nuestro taller. Plazo de fabricación: ${TBD('X a Y días hábiles')}.</p></div>
+    <div><h3>Garantía</h3><p>Garantía de estructura: ${TBD('X años')}. Tapizado: ${TBD('X meses')}. Tenés derecho de arrepentimiento en compras a distancia según la ley de Defensa del Consumidor.</p></div>
+  </div>`;
+  D.mountInfo = function () { document.querySelectorAll('[data-info]').forEach((n) => { n.innerHTML = D.infoHTML; }); };
+
   D.hoursHTML = `<dl class="spec" style="margin:0"><dt>Lunes</dt><dd>17:00 a 20:15</dd><dt>Martes a sábado</dt><dd>9:30 a 12:15 y 17:00 a 20:15</dd></dl>`;
 
   function enhance() {
