@@ -120,15 +120,6 @@ p{max-width:62ch}
 
 
 /* telas simuladas: sirven para el recuadro de muestra y, con máscara, sobre el sofá */
-.tx-lino{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .09' numOctaves='2' seed='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
-.tx-pana{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,rgba(255,255,255,.25) 1px 3px)}
-.tx-chenille{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
-.tx-boucle{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.3' numOctaves='4' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:140px}
-.tx-terciopelo{background-image:linear-gradient(150deg,rgba(255,255,255,.35),rgba(0,0,0,.3))}
-.tx-cuero{background-image:linear-gradient(150deg,rgba(255,255,255,.3),rgba(0,0,0,.25)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='1' seed='5'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:auto,120px}
-.sw button[class*=tx-]{background-blend-mode:overlay}
-.tex{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.75;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat;pointer-events:none}
-.tex.tx-boucle{opacity:.95}
 
 /* imágenes de sillones de frente */
 .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--paper-2)}
@@ -137,7 +128,6 @@ p{max-width:62ch}
 .stage{--sh:clamp(180px,26vw,290px);background:var(--paper-2);border-radius:var(--r);min-height:calc(var(--sh) + 56px);display:flex;align-items:center;justify-content:center;padding:28px 20px}
 .stage-sofa{position:relative;isolation:isolate;line-height:0;max-width:100%;background:var(--paper-2)}
 .stage-sofa img{display:block;max-height:var(--sh);max-width:100%;width:auto;height:auto;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat}
-.tint{position:absolute;inset:0;opacity:.95;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat;pointer-events:none}
 .hero-fig.sofa-fig{padding:0;background:none}
 .hero-fig figcaption{text-align:left}
 .cfg-ref{font-size:.88rem;color:var(--muted);margin:10px 0 0}
@@ -188,7 +178,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .sw{display:flex;gap:12px;flex-wrap:wrap}
 .sw button{width:44px;height:44px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
-.sw .sw-orig{background:conic-gradient(#BFAE96 0 25%,#4A4F55 0 50%,#3E5A82 0 75%,#E2DDD0 0)}
 .sw-name{font-size:.93rem;color:var(--muted)}
 .cfg-form input[type=text]{min-height:48px;padding:.6em .9em;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff;width:100%}
 .cfg-form input[type=text]:focus{border-color:var(--ink)}
@@ -205,3 +194,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 /* inicio de demos */
 .note{background:var(--paper-2);border-radius:var(--r);padding:16px 20px;font-size:.95rem;color:var(--graphite)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* sofá teñido: color + sombreado de la foto + textura del material, todo recortado con la silueta */
+.stage-sofa.on img{visibility:hidden}
+.stage-sofa i{position:absolute;inset:0;display:block;-webkit-mask:var(--mk) center/100% 100% no-repeat;mask:var(--mk) center/100% 100% no-repeat}
+.l-s{background-size:100% 100%;mix-blend-mode:multiply}
+.l-t{mix-blend-mode:soft-light}
+.sw.off button{opacity:.55}

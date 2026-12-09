@@ -23,16 +23,21 @@
       { id: 'chaise', blend: 'color', name: 'Esquinero con chaise', img: 'esquinero-chaise.jpg', w: [250, 400, 320], d: [90, 110, 95],
         desc: 'Con chaise larga, por ejemplo 2,00 x 3,50 m.', long: 'Esquinero con chaise a medida. Elegís el lado, el ancho y el fondo, y lo fabricamos para tu espacio.' },
     ],
-    // Telas de ejemplo: el taller define las reales. tex = textura que se simula sobre el sofá
-    telas: [
-      { n: 'Original', c: null },
-      { n: 'Lino arena', c: '#BFAE96', tex: 'lino' },
-      { n: 'Pana grafito', c: '#4A4F55', tex: 'pana' },
-      { n: 'Chenille azul', c: '#3E5A82', tex: 'chenille' },
-      { n: 'Bouclé hueso', c: '#E4DED2', tex: 'boucle' },
-      { n: 'Terciopelo verde', c: '#4F6B4A', tex: 'terciopelo' },
-      { n: 'Cuero ecológico', c: '#8A5A3C', tex: 'cuero' },
+    // Materiales de ejemplo (el taller define los reales). Cada uno se puede pedir en cualquier color.
+    materiales: [
+      { id: 'lino', n: 'Lino', tex: 'lino', size: 110, mode: 'soft-light', op: 1, k: 'Tejido plano, aspecto natural' },
+      { id: 'pana', n: 'Pana', tex: 'pana', size: 90, mode: 'soft-light', op: 1, k: 'Acanalada, suave' },
+      { id: 'chenille', n: 'Chenille', tex: 'chenille', size: 90, mode: 'soft-light', op: 1, k: 'Felpa corta, tipo rascador' },
+      { id: 'boucle', n: 'Bouclé', tex: 'boucle', size: 120, mode: 'soft-light', op: 1, k: 'Rulos, muy texturada' },
+      { id: 'terciopelo', n: 'Terciopelo', tex: 'terciopelo', size: 160, mode: 'soft-light', op: .8, k: 'Pelo fino y brillo suave' },
+      { id: 'ecocuero', n: 'Ecocuero', tex: 'ecocuero', size: 128, mode: 'soft-light', op: .9, k: 'Grano de cuero, liso al tacto' },
     ],
+    colores: [
+      { n: 'Blanco', c: '#F6F3EC' }, { n: 'Beige', c: '#C9B79C' }, { n: 'Gris claro', c: '#A9ABAD' },
+      { n: 'Gris oscuro', c: '#4B4E52' }, { n: 'Negro', c: '#1E1E20' }, { n: 'Marrón', c: '#6B4430' },
+      { n: 'Terracota', c: '#B5654A' }, { n: 'Azul', c: '#3E5A82' }, { n: 'Verde', c: '#4F6B4A' }, { n: 'Bordó', c: '#6E2A33' },
+    ],
+
   });
 
   const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 3.6 17.07L2 22l5.06-1.57A9.93 9.93 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.34-2 1.4-.52.06-1.17.09-1.9-.12a17 17 0 0 1-4.8-2.95 9.9 9.9 0 0 1-2.2-3.4c-.3-1.1.08-2 .5-2.4.2-.2.4-.3.6-.3h.45c.15 0 .35-.05.55.42l.77 1.9c.07.15.1.3 0 .5l-.3.45-.4.45c-.12.15-.25.3-.1.6a8.6 8.6 0 0 0 4.1 3.5c.3.13.5.1.65-.08l.9-1.1c.2-.27.4-.22.65-.13l1.8.85c.27.13.45.2.5.32.07.1.07.65-.18 1.35Z"/></svg>';
@@ -49,16 +54,19 @@
 
   /* Escena: el sofá de frente. La imagen NO está a escala; el color se aproxima
      teñiendo solo la silueta del sofá (la luz y la sombra de la foto se conservan). */
-  D.stage = function (m, t) {
-    const on = t && t.c;
-    const tint = on ? `<span class="tint" style="background:${t.c};mix-blend-mode:${m.blend}"></span><span class="tex tx-${t.tex}"></span>` : '';
-    return `<div class="stage"><div class="stage-sofa" style="--mk:url('${D.mask(m)}')"><img src="${D.photo(m)}" alt="${m.name}, imagen de referencia">${tint}</div></div>`;
+  D.stage = function (m, mat, col) {
+    const k = D.mask(m), sh = k.replace('.mask.', '.shade.') + '?v=4';
+    let lay = '', cls = '';
+    if (mat && col) {
+      cls = ' on';
+      lay = `<i class="l-c" style="background:${col.c}"></i><i class="l-s" style="background-image:url('${sh}')"></i><i class="l-t" style="background-image:url('${BASE}assets/tex-${mat.tex}.png?v=2');background-size:${mat.size}px;opacity:${mat.op}"></i>`;
+    }
+    return `<div class="stage"><div class="stage-sofa${cls}" style="--mk:url('${k}')"><img src="${D.photo(m)}" alt="${m.name}, imagen de referencia">${lay}</div></div>`;
   };
 
   D.quote = function (st) {
     const m = D.byId(st.model);
-    const t = D.telas.find((x) => x.n === st.tela) || D.telas[0];
-    let msg = `Hola Deco Sillones! Quiero pedir presupuesto:\n• Modelo: ${m.name}\n• Medidas: ${st.w} cm de ancho x ${st.d} cm de fondo\n• Tela: ${t.n === 'Original' ? 'la de la imagen de referencia' : t.n}`;
+        let msg = `Hola Deco Sillones! Quiero pedir presupuesto:\n• Modelo: ${m.name}\n• Medidas: ${st.w} cm de ancho x ${st.d} cm de fondo\n• Material: ${st.mat ? D.materiales.find((x) => x.id === st.mat).n : 'el de la imagen de referencia'}${st.mat && st.col ? '\n• Color: ' + st.col : ''}`;
     if (st.city) msg += `\n• Ciudad: ${st.city}`;
     msg += `\n• Entrega: ${st.delivery === 'retiro' ? 'retiro en showroom' : 'envío a domicilio'}\n¿Me pasan precio y plazo? Gracias!`;
     return msg;
@@ -102,7 +110,7 @@
   D.renderModels = function (el, mode, opts) {
     opts = opts || {};
     el.innerHTML = D.models.map((m) => {
-      const def = { model: m.id, w: m.w[2], d: m.d[2], tela: 'Original', delivery: 'envio', city: '' };
+      const def = { model: m.id, w: m.w[2], d: m.d[2], mat: null, col: 'Beige', delivery: 'envio', city: '' };
       let acts = '';
       if (mode === 'wa') acts = `<a class="btn btn-wa" href="${waLink(D.quote(def))}" target="_blank" rel="noopener">${WA_ICON}Pedir presupuesto</a>`;
       if (mode === 'cfg') acts = `<a class="btn btn-ghost" href="#armador" data-pick="${m.id}">Armarlo a mi medida</a>`;
@@ -122,21 +130,22 @@
   /* armador */
   D.mountConfigurator = function (root, opts) {
     opts = opts || {};
-    const st = { model: opts.model || D.models[0].id, tela: 'Original', city: '', delivery: 'envio' };
+    const st = { model: opts.model || D.models[0].id, mat: null, col: 'Beige', city: '', delivery: 'envio' };
     const m0 = D.byId(st.model); st.w = m0.w[2]; st.d = m0.d[2];
     root.innerHTML = `<div class="cfg">
-      <div class="cfg-view"><div data-stage></div><p class="cfg-cap" aria-live="polite" data-cap></p><p class="cfg-ref">Imagen de referencia, no está a escala: el ancho y el fondo que elegís se fabrican a pedido. La tela y el color se simulan de forma aproximada; la elección final la hacés con el taller.</p></div>
+      <div class="cfg-view"><div data-stage></div><p class="cfg-cap" aria-live="polite" data-cap></p><p class="cfg-ref">Imagen de referencia, no está a escala: el ancho y el fondo que elegís se fabrican a pedido. El material y el color se simulan de forma aproximada; la elección final la hacés con el taller.</p></div>
       <form class="cfg-form" onsubmit="return false">
         ${opts.fixedModel ? '' : '<fieldset><legend>Modelo</legend><div class="chips" data-models></div></fieldset>'}
         <div class="rng"><div class="row"><label for="cfg-w" class="lbl">Ancho</label><output data-wo></output></div><input id="cfg-w" type="range" step="5"><small><span data-wmin></span><span data-wmax></span></small></div>
         <div class="rng"><div class="row"><label for="cfg-d" class="lbl">Fondo</label><output data-do></output></div><input id="cfg-d" type="range" step="1"><small><span data-dmin></span><span data-dmax></span></small></div>
-        <fieldset><legend>Tela</legend><div class="sw" data-sw></div><span class="sw-name" data-swn></span></fieldset>
+        <fieldset><legend>Material</legend><div class="chips" data-mat></div></fieldset>
+        <fieldset><legend>Color</legend><div class="sw" data-sw></div><span class="sw-name" data-swn></span></fieldset>
         <div><label for="cfg-city" class="lbl" style="display:block;margin-bottom:8px">¿En qué ciudad estás?</label><input id="cfg-city" type="text" placeholder="Ej: Zavalla, Rosario, Córdoba" autocomplete="address-level2"></div>
         <fieldset><legend>Entrega</legend><div class="chips" data-del>
           <button type="button" class="chip" data-v="envio" aria-pressed="true">Envío a domicilio</button>
           <button type="button" class="chip" data-v="retiro" aria-pressed="false">Retiro en showroom</button></div></fieldset>
         <div><a class="btn btn-wa" data-send target="_blank" rel="noopener" style="width:100%;justify-content:center">${WA_ICON}Pedir presupuesto por WhatsApp</a>
-        <p class="cfg-note" style="margin-top:10px">Se abre WhatsApp con tu pedido ya escrito. Las telas son de ejemplo.</p></div>
+        <p class="cfg-note" style="margin-top:10px">Se abre WhatsApp con tu pedido ya escrito. Materiales y colores de ejemplo.</p></div>
       </form></div>`;
     const $ = (s) => root.querySelector(s);
     const w = $('#cfg-w'), d = $('#cfg-d');
@@ -150,14 +159,16 @@
       $('[data-dmin]').textContent = m.d[0] + ' cm'; $('[data-dmax]').textContent = m.d[1] + ' cm';
       w.setAttribute('aria-valuetext', st.w + ' centímetros'); d.setAttribute('aria-valuetext', st.d + ' centímetros');
       $('[data-wo]').textContent = st.w + ' cm'; $('[data-do]').textContent = st.d + ' cm';
-      const key = m.id + '|' + st.tela;
-      if (shownImg !== key) { $('[data-stage]').innerHTML = D.stage(m, D.telas.find((x) => x.n === st.tela)); shownImg = key; }
+      const key = m.id + '|' + st.mat + '|' + st.col;
+      if (shownImg !== key) { $('[data-stage]').innerHTML = D.stage(m, D.materiales.find((x) => x.id === st.mat), D.colores.find((x) => x.n === st.col)); shownImg = key; }
       $('[data-cap]').innerHTML = `<b>${m.name}</b> · ${st.w} x ${st.d} cm`;
-      $('[data-swn]').textContent = st.tela;
+      $('[data-swn]').textContent = st.mat ? st.col : 'Colores disponibles al elegir un material';
+      root.querySelector('[data-sw]').classList.toggle('off', !st.mat);
       $('[data-send]').href = waLink(D.quote(st));
       const mb = root.querySelector('[data-models]');
       if (mb) mb.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === st.model));
-      root.querySelectorAll('[data-sw] button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === st.tela));
+      root.querySelectorAll('[data-sw] button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === st.col));
+      root.querySelectorAll('[data-mat] button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.m || '') === (st.mat || '')));
       root.querySelectorAll('[data-del] button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.delivery));
     }
     const mb = root.querySelector('[data-models]');
@@ -165,8 +176,10 @@
       mb.innerHTML = D.models.map((m) => `<button type="button" class="chip" data-id="${m.id}" aria-pressed="false">${m.name}</button>`).join('');
       mb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.model = b.dataset.id; const m = D.byId(st.model); st.w = m.w[2]; st.d = m.d[2]; sync(); } });
     }
-    $('[data-sw]').innerHTML = D.telas.map((t) => `<button type="button" data-t="${t.n}" class="${t.c ? 'tx-' + t.tex : 'sw-orig'}" ${t.c ? `style="background-color:${t.c}"` : ''} aria-label="${t.n}" title="${t.n}" aria-pressed="false"></button>`).join('');
-    $('[data-sw]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.tela = b.dataset.t; sync(); } });
+    $('[data-mat]').innerHTML = '<button type="button" class="chip" data-m="">Original</button>' + D.materiales.map((x) => `<button type="button" class="chip" data-m="${x.id}" title="${x.k}">${x.n}</button>`).join('');
+    $('[data-mat]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.mat = b.dataset.m || null; sync(); } });
+    $('[data-sw]').innerHTML = D.colores.map((c) => `<button type="button" data-t="${c.n}" style="background:${c.c}" aria-label="${c.n}" title="${c.n}" aria-pressed="false"></button>`).join('');
+    $('[data-sw]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.col = b.dataset.t; if (!st.mat) st.mat = D.materiales[0].id; sync(); } });
     $('[data-del]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.delivery = b.dataset.v; sync(); } });
     w.addEventListener('input', () => { st.w = +w.value; sync(); });
     d.addEventListener('input', () => { st.d = +d.value; sync(); });
