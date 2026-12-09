@@ -331,3 +331,12 @@ li[data-open]{cursor:pointer}li[data-open]:hover{border-color:var(--ink)}
 .f-step{transition:opacity .6s ease,transform .6s ease}
 .f-pk{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .7s ease,filter .7s ease}
 .f-sp.done .f-pk.want{transition:transform 1.1s cubic-bezier(.22,.8,.2,1),opacity .6s,filter .6s}
+
+/* zoom real: la elegida ocupa todo el escenario y las demás desaparecen */
+.f-sp.done .f-pk{opacity:0;transform:scale(.85);filter:none}
+.f-pk:nth-child(1){--tx:50%;--ty:50%}.f-pk:nth-child(2){--tx:-50%;--ty:50%}.f-pk:nth-child(3){--tx:50%;--ty:-50%}.f-pk:nth-child(4){--tx:-50%;--ty:-50%}
+.f-sp.done .f-pk.want{opacity:1;transform:translate(var(--tx),var(--ty)) scale(1.85);transition:transform 1.2s cubic-bezier(.65,0,.25,1),opacity .4s}
+.f-pk span{transition:opacity .4s}
+.f-sp.done .f-pk.want span{opacity:0}
+.f-stage .f-cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:var(--serif);font-size:1.5rem;opacity:0;transform:translateY(8px);transition:opacity .5s .7s,transform .5s .7s;z-index:3;pointer-events:none}
+.f-sp.done .f-cap{opacity:1;transform:none}

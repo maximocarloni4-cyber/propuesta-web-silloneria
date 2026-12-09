@@ -7,8 +7,8 @@
 <meta name="description" content="Fabricamos sofás y esquineros a medida en Zavalla, Santa Fe. Elegí material y color, y pedí tu presupuesto por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/styles.css">
-<link rel="stylesheet" href="../shared/full.css">
+<link rel="stylesheet" href="../shared/styles.css?v=1796851650">
+<link rel="stylesheet" href="../shared/full.css?v=1796851650">
 </head>
 <body>
 <div id="hdr"></div>
@@ -147,8 +147,8 @@
   </div></section>
 </main>
 <div id="ftr"></div>
-<script src="../shared/app.js"></script>
-<script src="../shared/full.js"></script>
+<script src="../shared/app.js?v=1796851650"></script>
+<script src="../shared/full.js?v=1796851650"></script>
 <script>
   DECO.chrome(FULL.nav,'Inicio',{full:true});
   FULL.init();
@@ -211,23 +211,25 @@
   const sm=['chaise','sillon','dos','puff'].map(id=>D.byId(id)), st_t=['lino','pana','terciopelo','ecocuero'].map(id=>D.materiales.find(x=>x.id===id)), st_c=['Azul','Blanco','Negro','Marrón'];
   const cell=(img,label,on)=>`<div class="f-pk${on?' want':''}"><img src="${img}" alt=""><span>${label}</span></div>`;
   stg.innerHTML=`
-    <div class="f-sp" data-s="0"><div class="f-pg g2">${sm.map(m=>cell(D.foto(null,'Azul',m.id),m.name,m.id===pick.m)).join('')}</div></div>
-    <div class="f-sp" data-s="1"><div class="f-pg g2">${st_t.map(t=>cell(D.foto(t.id,'Azul','chaise'),t.n,t.id===pick.t)).join('')}</div></div>
-    <div class="f-sp" data-s="2"><div class="f-pg g2">${st_c.map(c=>cell(D.foto(pick.t,c,'chaise'),c,c===pick.c)).join('')}</div></div>
+    <div class="f-sp" data-s="0"><div class="f-pg g2">${sm.map(m=>cell(D.foto(null,'Azul',m.id),m.name,m.id===pick.m)).join('')}</div><p class="f-cap">${D.byId(pick.m).name}</p></div>
+    <div class="f-sp" data-s="1"><div class="f-pg g2">${st_t.map(t=>cell(D.foto(t.id,'Azul','chaise'),t.n,t.id===pick.t)).join('')}</div><p class="f-cap">${D.materiales.find(x=>x.id===pick.t).n}</p></div>
+    <div class="f-sp" data-s="2"><div class="f-pg g2">${st_c.map(c=>cell(D.foto(pick.t,c,'chaise'),c,c===pick.c)).join('')}</div><p class="f-cap">${pick.c}</p></div>
     <div class="f-sp" data-s="3"><div class="f-fin"><img src="${D.foto(pick.t,pick.c,'chaise')}" alt="Esquinero en terciopelo negro"><a class="btn btn-wa" target="_blank" rel="noopener" href="${D.waLink('Hola Deco Sillones! Quiero un esquinero con chaise en terciopelo, color negro.')}">${D.waIcon}Pedir presupuesto</a></div></div>`;
   let cur=-1, tm;
   const steps=[...document.querySelectorAll('.f-step')], box=document.querySelector('.f-steps');
+  let armed=false;
+  function arm(on){ if(on===armed) return; armed=on; clearTimeout(tm); if(!on){ stg.querySelectorAll('.f-sp').forEach(p=>p.classList.remove('done')); } else { const i=cur; tm=setTimeout(()=>{ if(cur===i&&armed) stg.querySelector('.f-sp[data-s="'+i+'"]').classList.add('done'); },750); } }
   function showStep(i){ if(i===cur) return; cur=i; clearTimeout(tm);
     steps.forEach((n,k)=>n.classList.toggle('on',k===i));
     stg.querySelectorAll('.f-sp').forEach((p,k)=>{ p.classList.toggle('on',k===i); p.classList.remove('done'); });
-    tm=setTimeout(()=>{ if(cur===i) stg.querySelector('.f-sp[data-s="'+i+'"]').classList.add('done'); },750); }
+    if(armed) tm=setTimeout(()=>{ if(cur===i&&armed) stg.querySelector('.f-sp[data-s="'+i+'"]').classList.add('done'); },750); }
   let tick=false;
   function storyUpdate(){ tick=false;
     const r=box.getBoundingClientRect(), p=(innerHeight*.5-r.top)/r.height;   // 0..1 a lo largo de los pasos
     let t=p*steps.length, idx=Math.max(0,Math.min(steps.length-1,Math.floor(t)));
     // histéresis: no cambiar si estamos muy cerca del borde del paso actual
     if(cur>=0 && idx!==cur){ const edge = idx>cur ? cur+1 : cur; if(Math.abs(t-edge)<.12) idx=cur; }
-    showStep(idx); }
+    showStep(idx); arm(p>0); }
   addEventListener('scroll',()=>{ if(!tick){ tick=true; requestAnimationFrame(storyUpdate); } },{passive:true});
   addEventListener('resize',storyUpdate); storyUpdate();
   // comparador
