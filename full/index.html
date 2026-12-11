@@ -15,10 +15,11 @@
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#F3F2EE">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/styles.css?v=1796860733">
-<link rel="stylesheet" href="../shared/full.css?v=1796860733">
+<link rel="stylesheet" href="../shared/styles.css?v=1797002429">
+<link rel="stylesheet" href="../shared/full.css?v=1797002429">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FurnitureStore", "name": "Deco Sillones", "url": "https://www.decosillones.com.ar/", "image": "https://www.decosillones.com.ar/assets/esquinero-chaise.jpg", "description": "Sofás y esquineros a medida, fabricados en Zavalla, Santa Fe. Envíos a todo el país.", "address": {"@type": "PostalAddress", "streetAddress": "Sarmiento 2999", "addressLocality": "Zavalla", "addressRegion": "Santa Fe", "addressCountry": "AR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "17:00", "closes": "20:15"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:30", "closes": "12:15"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "17:00", "closes": "20:15"}], "areaServed": "AR", "sameAs": ["https://www.instagram.com/decosillones_/"]}</script>
 </head>
 <body>
@@ -82,7 +83,7 @@
     <div class="rv l"><h2>Un mismo sofá,<br>dos materiales.</h2>
       <p class="lead" style="margin:16px 0 22px">Deslizá para comparar cómo cambia el aspecto.</p>
       <div class="f-cmp-ctl"><div><label for="selA">Izquierda</label><br><select id="selA"></select></div><div><label for="selB">Derecha</label><br><select id="selB"></select></div></div></div>
-    <div class="f-cmp rv r" id="cmp"><img id="cmpA" alt=""><div class="top"><img id="cmpB" alt=""></div><span class="lbl a" id="lblA"></span><span class="lbl b" id="lblB"></span><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar materiales"></div>
+    <div class="f-cmp rv r" id="cmp"><img id="cmpA" alt="" loading="lazy"><div class="top"><img id="cmpB" alt="" loading="lazy"></div><span class="lbl a" id="lblA"></span><span class="lbl b" id="lblB"></span><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar materiales"></div>
   </div></section>
 
   <section class="sec" style="padding-top:0"><div class="wrap">
@@ -163,9 +164,9 @@
   </div></section>
 </main>
 <div id="ftr"></div>
-<script src="../shared/app.js?v=1796860733"></script>
-<script src="../shared/analytics.js"></script>
-<script src="../shared/full.js?v=1796860733"></script>
+<script src="../shared/app.js?v=1797002429"></script>
+<script src="../shared/analytics.js?v=1797002429"></script>
+<script src="../shared/full.js?v=1797002429"></script>
 <script>
   DECO.mountInfo(); DECO.chrome(FULL.nav,'Inicio',{full:true});
   FULL.init();
@@ -226,12 +227,12 @@
   // historia en scroll: modelo -> material -> color -> WhatsApp
   const stg=document.getElementById('stg'), pick={m:'chaise',t:'terciopelo',c:'Negro'};
   const sm=['chaise','sillon','dos','puff'].map(id=>D.byId(id)), st_t=['lino','pana','terciopelo','ecocuero'].map(id=>D.materiales.find(x=>x.id===id)), st_c=['Azul','Blanco','Negro','Marrón'];
-  const cell=(img,label,on)=>`<div class="f-pk${on?' want':''}"><img src="${img}" alt=""><span>${label}</span></div>`;
+  const cell=(img,label,on)=>`<div class="f-pk${on?' want':''}"><img src="${img}" alt="" loading="lazy"><span>${label}</span></div>`;
   stg.innerHTML=`
     <div class="f-sp" data-s="0"><div class="f-pg g2">${sm.map(m=>cell(D.foto(null,'Azul',m.id),m.name,m.id===pick.m)).join('')}</div><p class="f-cap">${D.byId(pick.m).name}</p></div>
     <div class="f-sp" data-s="1"><div class="f-pg g2">${st_t.map(t=>cell(D.foto(t.id,'Azul','chaise'),t.n,t.id===pick.t)).join('')}</div><p class="f-cap">${D.materiales.find(x=>x.id===pick.t).n}</p></div>
     <div class="f-sp" data-s="2"><div class="f-pg g2">${st_c.map(c=>cell(D.foto(pick.t,c,'chaise'),c,c===pick.c)).join('')}</div><p class="f-cap">${pick.c}</p></div>
-    <div class="f-sp" data-s="3"><div class="f-fin"><img src="${D.foto(pick.t,pick.c,'chaise')}" alt="Esquinero en terciopelo negro"><a class="btn btn-wa" target="_blank" rel="noopener" href="${D.waLink('Hola Deco Sillones! Quiero un esquinero con chaise en terciopelo, color negro.')}">${D.waIcon}Pedir presupuesto</a></div></div>`;
+    <div class="f-sp" data-s="3"><div class="f-fin"><img loading="lazy" src="${D.foto(pick.t,pick.c,'chaise')}" alt="Esquinero en terciopelo negro"><a class="btn btn-wa" target="_blank" rel="noopener" href="${D.waLink('Hola Deco Sillones! Quiero un esquinero con chaise en terciopelo, color negro.')}">${D.waIcon}Pedir presupuesto</a></div></div>`;
   let cur=-1, tm;
   const steps=[...document.querySelectorAll('.f-step')], box=document.querySelector('.f-steps');
   let armed=false;
