@@ -21,23 +21,14 @@
   .inc li::before{content:'+ ';color:var(--brick);font-weight:700}
   .side{display:flex;flex-direction:column;align-items:flex-end;gap:14px;text-align:right}
   .price b{display:block;font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1;color:var(--ink)}
+  .price small.o{font-size:1rem;color:var(--graphite)}
+  .price small.o strong{color:var(--ink);font-weight:700}
   .price small{display:block;color:var(--muted);font-size:.85rem;margin-top:6px}
   .opt.rec{background:#fff;border:1.5px solid var(--brick);border-radius:16px;padding:32px 26px;margin:10px -26px}
   .badge{display:inline-block;background:var(--brick);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
   @media(max-width:700px){.side{grid-column:1/-1;align-items:stretch;text-align:left}.opt.rec{margin:10px 0;padding:24px 18px}}
-  .modo{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:0 0 26px}
-  .modo button{all:unset;cursor:pointer;padding:10px 20px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--graphite);text-align:center;line-height:1.2}
-  .modo button small{display:block;font-weight:500;font-size:.75rem;color:var(--muted)}
-  .modo button[aria-pressed="true"]{background:var(--ink);color:#fff}
-  .modo button[aria-pressed="true"] small{color:#d8d5cf}
-  .modo button:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
-  .p-alq{display:none}
-  body.alq .p-alq{display:block}
-  body.alq .p-comp{display:none}
-  .launch{display:none;align-items:center;gap:10px;background:#fff;border:1px dashed var(--brick);border-radius:12px;padding:12px 16px;margin:0 0 22px;font-size:.95rem}
-  body.alq .launch{display:flex}
-  .cond{display:none;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:40px}
-  body.alq .cond{display:grid}
+  .launch{display:flex;align-items:center;gap:10px;background:#fff;border:1px dashed var(--brick);border-radius:12px;padding:12px 16px;margin:0 0 22px;font-size:.95rem}
+  .cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:40px}
   .cond section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
   .cond h3{font-size:1.35rem;margin-bottom:10px}
   .cond ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:.93rem;color:var(--graphite)}
@@ -48,12 +39,11 @@
 <main class="sec"><div class="wrap" style="max-width:900px">
   <h1 class="display" style="font-size:clamp(2.4rem,5vw,4rem)">Tres propuestas de web para Deco Sillones: simple, media y full</h1>
   <p class="lead" style="margin:16px 0 28px">Comparten el mismo diseño. Cambia cuánto trabajo piden y cuánto ayudan a vender.</p>
-  <div class="modo" role="group" aria-label="Forma de pago"><button type="button" data-modo="comp" aria-pressed="true">Comprar<small>Pago único</small></button><button type="button" data-modo="alq" aria-pressed="false">Alquilar<small>Cuota mensual</small></button></div>
   <p class="launch"><span aria-hidden="true">🚀</span><span><b>Precio de lanzamiento</b>, válido hasta el 31 de marzo de 2027. Hosting, mantenimiento y soporte incluidos.</span></p>
   <div>
-    <div class="opt"><span class="l" aria-hidden="true">1</span><div><h2>Simple</h2><p>Una página informativa, clara y con fotos reales.</p><ul class="inc"><li>Los 5 modelos con foto y botón de WhatsApp</li><li>Pagos, envíos y garantía</li><li>Esquinero destacado en 4 colores</li><li>6 materiales con foto</li><li>Cómo se pide, horarios, mapa y redes</li><li>Botón de WhatsApp en cada sección</li></ul><p class="tag">En línea en 3 días hábiles.</p></div><div class="side"><div class="price p-comp"><b>USD 230</b><small>Aprox. ARS 380.000</small></div><div class="price p-alq"><b>$50.000</b><small>por mes</small></div><a class="btn btn-ghost" href="simple/index.html">Ver propuesta</a></div></div>
-    <div class="opt rec"><span class="l" aria-hidden="true">2</span><div><h2>Media<span class="badge">Recomendada</span></h2><p>Una página que ayuda a decidir y a pedir.</p><ul class="inc"><li>Todo lo de Simple, más una página de armador para cualquier modelo, tabla de materiales y preguntas frecuentes</li><li>Materiales con colores, guía para medir y sección "por qué pedirlo"</li><li>Aparición suave al bajar</li></ul><p class="tag">Pensada para vender la fabricación a medida.</p></div><div class="side"><div class="price p-comp"><b>USD 410</b><small>Aprox. ARS 680.000</small></div><div class="price p-alq"><b>$75.000</b><small>por mes</small></div><a class="btn btn-ghost" href="media/index.html">Ver propuesta</a></div></div>
-    <div class="opt"><span class="l" aria-hidden="true">3</span><div><h2>Full</h2><p>Un sitio de 6 páginas con diseño propio, animaciones y todo para aparecer en Google.</p><ul class="inc"><li>Todo lo de Media, en un sitio de 6 páginas con ficha por modelo</li><li>Portada animada: el sofá cambia solo de material y color</li><li>Cotizador paso a paso y "Mi selección" para mandar varias opciones juntas por WhatsApp</li><li>Guías con índice, historia animada al bajar, comparador con deslizador, materiales interactivos, contadores y línea de tiempo animada</li><li>Catálogo con filtro por color y guía animada para medir</li><li>Transiciones entre páginas y efectos al bajar</li><li>Estadísticas de visitas y pedidos por WhatsApp, ficha para Google y datos para buscadores</li></ul><p class="tag">Para destacarse y crecer el catálogo.</p></div><div class="side"><div class="price p-comp"><b>USD 700</b><small>Aprox. ARS 1.155.000</small></div><div class="price p-alq"><b>$100.000</b><small>por mes</small></div><a class="btn btn-ghost" href="full/index.html">Ver propuesta</a></div></div>
+    <div class="opt"><span class="l" aria-hidden="true">1</span><div><h2>Simple</h2><p>Una página informativa, clara y con fotos reales.</p><ul class="inc"><li>Los 5 modelos con foto y botón de WhatsApp</li><li>Pagos, envíos y garantía</li><li>Esquinero destacado en 4 colores</li><li>6 materiales con foto</li><li>Cómo se pide, horarios, mapa y redes</li><li>Botón de WhatsApp en cada sección</li></ul><p class="tag">En línea en 3 días hábiles.</p></div><div class="side"><div class="price"><b>$380.000</b><small class="o">o <strong>$50.000</strong> por mes</small></div><a class="btn btn-ghost" href="simple/index.html">Ver propuesta</a></div></div>
+    <div class="opt rec"><span class="l" aria-hidden="true">2</span><div><h2>Media<span class="badge">Recomendada</span></h2><p>Una página que ayuda a decidir y a pedir.</p><ul class="inc"><li>Todo lo de Simple, más una página de armador para cualquier modelo, tabla de materiales y preguntas frecuentes</li><li>Materiales con colores, guía para medir y sección "por qué pedirlo"</li><li>Aparición suave al bajar</li></ul><p class="tag">Pensada para vender la fabricación a medida.</p></div><div class="side"><div class="price"><b>$680.000</b><small class="o">o <strong>$75.000</strong> por mes</small></div><a class="btn btn-ghost" href="media/index.html">Ver propuesta</a></div></div>
+    <div class="opt"><span class="l" aria-hidden="true">3</span><div><h2>Full</h2><p>Un sitio de 6 páginas con diseño propio, animaciones y todo para aparecer en Google.</p><ul class="inc"><li>Todo lo de Media, en un sitio de 6 páginas con ficha por modelo</li><li>Portada animada: el sofá cambia solo de material y color</li><li>Cotizador paso a paso y "Mi selección" para mandar varias opciones juntas por WhatsApp</li><li>Guías con índice, historia animada al bajar, comparador con deslizador, materiales interactivos, contadores y línea de tiempo animada</li><li>Catálogo con filtro por color y guía animada para medir</li><li>Transiciones entre páginas y efectos al bajar</li><li>Estadísticas de visitas y pedidos por WhatsApp, ficha para Google y datos para buscadores</li></ul><p class="tag">Para destacarse y crecer el catálogo.</p></div><div class="side"><div class="price"><b>$1.155.000</b><small class="o">o <strong>$100.000</strong> por mes</small></div><a class="btn btn-ghost" href="full/index.html">Ver propuesta</a></div></div>
   </div>
   <div class="cond">
     <section><h3>Qué incluye la cuota</h3><ul><li><b>Hosting:</b> la web siempre en línea.</li><li><b>Mantenimiento:</b> actualizaciones y seguridad todos los meses.</li><li><b>Soporte:</b> si algo no anda, se resuelve.</li><li><b>Cambios chicos:</b> textos, fotos o datos de contacto.</li></ul></section>
@@ -61,8 +51,5 @@
     <section><h3>Condiciones</h3><ul><li><b>Permanencia mínima:</b> 6 meses. Después sigue mes a mes.</li><li><b>Pago:</b> débito automático mensual por Mercado Pago.</li><li><b>Baja:</b> con 30 días de aviso.</li><li><b>Precios:</b> se actualizan cada 3 meses según la inflación.</li><li><b>El dominio es tuyo:</b> queda registrado a tu nombre.</li><li><b>Si se deja de pagar,</b> la web se da de baja hasta regularizar.</li><li><b>Cambio de plan:</b> se puede subir cuando quieras.</li></ul></section>
   </div>
 </div></main>
-<script>
-document.querySelectorAll('[data-modo]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.modo==='alq';document.body.classList.toggle('alq',a);document.querySelectorAll('[data-modo]').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
-</script>
 </body>
 </html>
